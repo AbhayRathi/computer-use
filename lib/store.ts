@@ -13,6 +13,23 @@ const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 
 // --- Helpers ---
 
+// Simple in-process mutex: serializes read-modify-write operations per file so
+// concurrent calls don't clobber each other. This is a single Node process demo,
+// so cross-process locking is intentionally out of scope.
+const fileLocks = new Map<string, Promise<unknown>>();
+
+function withFileLock<T>(filePath: string, task: () => Promise<T>): Promise<T> {
+  const previous = fileLocks.get(filePath) ?? Promise.resolve();
+  const current = previous.then(task, task);
+  // Store a settled-tolerant tail so a rejected task doesn't break the chain
+  // for subsequent operations on the same file.
+  fileLocks.set(
+    filePath,
+    current.catch(() => undefined)
+  );
+  return current;
+}
+
 async function ensureDataDir(): Promise<void> {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
@@ -51,33 +68,37 @@ export async function getJobById(id: string): Promise<RepairJob | undefined> {
 export async function createJob(
   payload: Omit<RepairJob, "id" | "createdAt" | "updatedAt">
 ): Promise<RepairJob> {
-  const jobs = await getJobs();
-  const newJob: RepairJob = {
-    ...payload,
-    id: `job-${crypto.randomUUID()}`,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
-  jobs.push(newJob);
-  await writeJsonFile(JOBS_FILE, jobs);
-  return newJob;
+  return withFileLock(JOBS_FILE, async () => {
+    const jobs = await readJsonFile<RepairJob>(JOBS_FILE, [mockJob]);
+    const newJob: RepairJob = {
+      ...payload,
+      id: `job-${crypto.randomUUID()}`,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    jobs.push(newJob);
+    await writeJsonFile(JOBS_FILE, jobs);
+    return newJob;
+  });
 }
 
 export async function updateJob(
   id: string,
   updates: Partial<RepairJob>
 ): Promise<RepairJob | undefined> {
-  const jobs = await getJobs();
-  const index = jobs.findIndex((job) => job.id === id);
-  if (index === -1) return undefined;
+  return withFileLock(JOBS_FILE, async () => {
+    const jobs = await readJsonFile<RepairJob>(JOBS_FILE, [mockJob]);
+    const index = jobs.findIndex((job) => job.id === id);
+    if (index === -1) return undefined;
 
-  jobs[index] = {
-    ...jobs[index],
-    ...updates,
-    updatedAt: new Date().toISOString(),
-  };
-  await writeJsonFile(JOBS_FILE, jobs);
-  return jobs[index];
+    jobs[index] = {
+      ...jobs[index],
+      ...updates,
+      updatedAt: new Date().toISOString(),
+    };
+    await writeJsonFile(JOBS_FILE, jobs);
+    return jobs[index];
+  });
 }
 
 // --- Customers ---
@@ -90,15 +111,17 @@ export async function getCustomers(): Promise<Customer[]> {
 export async function createCustomer(
   payload: Omit<Customer, "id" | "createdAt">
 ): Promise<Customer> {
-  const customers = await getCustomers();
-  const newCustomer: Customer = {
-    ...payload,
-    id: `cust-${crypto.randomUUID()}`,
-    createdAt: new Date().toISOString(),
-  };
-  customers.push(newCustomer);
-  await writeJsonFile(CUSTOMERS_FILE, customers);
-  return newCustomer;
+  return withFileLock(CUSTOMERS_FILE, async () => {
+    const customers = await readJsonFile<Customer>(CUSTOMERS_FILE, [mockCustomer]);
+    const newCustomer: Customer = {
+      ...payload,
+      id: `cust-${crypto.randomUUID()}`,
+      createdAt: new Date().toISOString(),
+    };
+    customers.push(newCustomer);
+    await writeJsonFile(CUSTOMERS_FILE, customers);
+    return newCustomer;
+  });
 }
 
 // --- Order Reviews ---
@@ -111,14 +134,16 @@ export async function createOrderReview(
   jobId: string,
   payload: Omit<OrderReview, "id" | "jobId" | "createdAt">
 ): Promise<OrderReview> {
-  const orders = await getOrderReviews();
-  const newOrder: OrderReview = {
-    ...payload,
-    id: `order-${crypto.randomUUID()}`,
-    jobId,
-    createdAt: new Date().toISOString(),
-  };
-  orders.push(newOrder);
-  await writeJsonFile(ORDERS_FILE, orders);
-  return newOrder;
+  return withFileLock(ORDERS_FILE, async () => {
+    const orders = await readJsonFile<OrderReview>(ORDERS_FILE, []);
+    const newOrder: OrderReview = {
+      ...payload,
+      id: `order-${crypto.randomUUID()}`,
+      jobId,
+      createdAt: new Date().toISOString(),
+    };
+    orders.push(newOrder);
+    await writeJsonFile(ORDERS_FILE, orders);
+    return newOrder;
+  });
 }

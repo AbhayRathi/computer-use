@@ -133,9 +133,19 @@ export const mockRepairPlan: RepairPlan = {
 };
 
 // --- Demo Estimate ---
+// Front brake jobs replace parts on both sides, so each selected part is needed in
+// quantity 2 (one per side). partsTotal is derived from the selected parts/quantities
+// below so it can't silently drift if mockPartOptions prices change.
+const ESTIMATE_PART_QUANTITY = 2;
+const estimateParts = mockPartOptions.filter((p) => p.tier === "best-value");
+const estimatePartsTotal = estimateParts.reduce(
+  (sum, part) => sum + part.price * ESTIMATE_PART_QUANTITY,
+  0
+);
+
 export const mockEstimate: Estimate = {
-  parts: mockPartOptions.filter((p) => p.tier === "best-value"),
-  partsTotal: 176.56, // 2x pads (38.49) + 2x rotors (49.79)
+  parts: estimateParts,
+  partsTotal: Math.round(estimatePartsTotal * 100) / 100,
   laborRate: 95.0,
   laborHours: 1.5,
   laborTotal: 142.5,
