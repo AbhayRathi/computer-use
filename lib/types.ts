@@ -41,6 +41,15 @@ export interface RepairPlan {
   parts: PartOption[];
   laborHours: number;
   urgency: "low" | "medium" | "high";
+  // Additive fields populated from the repairPlannerPrompt AI schema.
+  // Optional so existing callers (e.g. mock-data.ts) remain valid as-is.
+  repairCategory?: string;
+  likelyIssue?: string;
+  partsNeeded?: string[];
+  supplierSearchPrompt?: string;
+  advisorNotes?: string;
+  safetyNotes?: string;
+  confidence?: number;
 }
 
 export interface PartOption {
@@ -74,6 +83,14 @@ export interface Estimate {
   tax: number;
   grandTotal: number;
   recommendations: Recommendation[];
+  // Additive fields populated from the recommendationPrompt AI schema.
+  // grandTotal remains the authoritative, server-recomputed total; estimateTotal
+  // mirrors the AI's own figure verbatim for reference/debugging.
+  recommendationSummary?: string;
+  reasoning?: string;
+  riskNotes?: string[];
+  estimateTotal?: number;
+  confidence?: number;
 }
 
 export interface OrderReview {

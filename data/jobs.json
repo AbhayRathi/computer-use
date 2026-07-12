@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "customerId": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
+    "vehicleId": "veh-69aa89e7-349b-4c28-83d9-61d2f646d42c",
+    "customer": {
+      "name": "Marcus Vance",
+      "preferredBudget": "best-value",
+      "id": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
+      "createdAt": "2026-07-12T06:24:44.878Z"
+    },
+    "vehicle": {
+      "id": "veh-69aa89e7-349b-4c28-83d9-61d2f646d42c",
+      "customerId": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
+      "year": 2017,
+      "make": "Honda",
+      "model": "Accord",
+      "trim": "LX",
+      "mileage": 128400
+    },
+    "complaint": "High-pitched squealing from front wheels when braking",
+    "status": "planning",
+    "id": "job-a29903c3-7f14-4593-b826-9f46a5845b87",
+    "createdAt": "2026-07-12T06:24:44.878Z",
+    "updatedAt": "2026-07-12T06:24:54.607Z",
+    "repairPlan": {
+      "diagnosis": "Worn front brake pads with wear indicator contacting rotor, possibly glazed rotors Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
+      "recommendedActions": [
+        "Source and install: Front brake pads",
+        "Source and install: Front brake rotors (if worn or glazed)",
+        "Source and install: Brake hardware kit (clips, slides)",
+        "Source and install: Brake lubricant"
+      ],
+      "parts": [],
+      "laborHours": 1.5,
+      "urgency": "medium",
+      "repairCategory": "Brake Service",
+      "likelyIssue": "Worn front brake pads with wear indicator contacting rotor, possibly glazed rotors",
+      "partsNeeded": [
+        "Front brake pads",
+        "Front brake rotors (if worn or glazed)",
+        "Brake hardware kit (clips, slides)",
+        "Brake lubricant"
+      ],
+      "supplierSearchPrompt": "2017 Honda Accord LX front brake pads and rotors best value",
+      "advisorNotes": "Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
+      "safetyNotes": "Brakes are critical safety components. Ensure proper torque and break-in procedure after service.",
+      "confidence": 0.85
+    }
+  }
+]
