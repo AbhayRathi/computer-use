@@ -2,7 +2,7 @@
 
 import { AgentTraceStep, PartOption } from "./types";
 import { mockAgentTrace, mockPartOptions } from "./mock-data";
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 
 export interface HoloResult {
   trace: AgentTraceStep[];
@@ -32,7 +32,7 @@ export async function runHolo(prompt: string): Promise<HoloResult> {
   console.log("[Holo] Running with prompt:", prompt.substring(0, 100) + "...");
 
   try {
-    const result = execSync(`holo run "${prompt.replace(/"/g, '\\"')}"`, {
+    const result = execFileSync("holo", ["run", prompt], {
       timeout: holoTimeout,
       encoding: "utf-8",
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer

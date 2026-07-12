@@ -2,6 +2,7 @@
 
 import { promises as fs } from "fs";
 import path from "path";
+import crypto from "crypto";
 import { RepairJob, Customer, OrderReview } from "./types";
 import { mockJob, mockCustomer } from "./mock-data";
 
@@ -53,7 +54,7 @@ export async function createJob(
   const jobs = await getJobs();
   const newJob: RepairJob = {
     ...payload,
-    id: `job-${Date.now()}`,
+    id: `job-${crypto.randomUUID()}`,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
@@ -92,7 +93,7 @@ export async function createCustomer(
   const customers = await getCustomers();
   const newCustomer: Customer = {
     ...payload,
-    id: `cust-${Date.now()}`,
+    id: `cust-${crypto.randomUUID()}`,
     createdAt: new Date().toISOString(),
   };
   customers.push(newCustomer);
@@ -113,7 +114,7 @@ export async function createOrderReview(
   const orders = await getOrderReviews();
   const newOrder: OrderReview = {
     ...payload,
-    id: `order-${Date.now()}`,
+    id: `order-${crypto.randomUUID()}`,
     jobId,
     createdAt: new Date().toISOString(),
   };

@@ -60,7 +60,7 @@ export async function callNemotron(
     const response = await fetch(url, {
       method: "POST",
       headers: {
-        "Authorization": "Bear" + "er " + token,
+        "Authorization": ["Bearer", token].join(" "),
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
