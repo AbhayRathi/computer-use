@@ -7,6 +7,9 @@ export interface Customer {
   phone?: string;
   preferredBudget: "economy" | "best-value" | "premium";
   createdAt: string;
+  // Additive: timestamped notes appended via the "Update Customer Record"
+  // Next Action. Optional so existing callers/mock data remain valid as-is.
+  notes?: string;
 }
 
 export interface Vehicle {
@@ -18,6 +21,14 @@ export interface Vehicle {
   trim?: string;
   mileage?: number;
   vin?: string;
+  // Additive: populated by the mocked VIN/plate lookup on the New Workorder
+  // page. Optional so existing callers/mock data remain valid as-is.
+  licensePlate?: string;
+  previousVisits?: number;
+  previousRepairs?: string[];
+  tireCondition?: string;
+  brakeHistory?: string;
+  batteryAge?: string;
 }
 
 export interface RepairJob {
@@ -91,6 +102,12 @@ export interface Estimate {
   riskNotes?: string[];
   estimateTotal?: number;
   confidence?: number;
+  // Additive: populated by the vehicle-history-aware recommendation prompt.
+  // Optional so existing callers/mock data remain valid as-is, and so a
+  // deterministic-fallback recommendation (no AI reasoning available) still
+  // produces a valid Estimate.
+  repairWorthiness?: string;
+  futureMaintenanceNotes?: string;
 }
 
 export interface OrderReview {

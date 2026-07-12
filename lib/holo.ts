@@ -16,10 +16,11 @@ async function extractHoloResultViaNemotron(rawOutput: string): Promise<HoloSear
   const response = await callNemotron(buildHoloExtractionMessages(rawOutput), {
     temperature: 0.2,
     maxTokens: 2048,
-    // Larger input (up to 12k chars of transcript) reasons more slowly than
-    // the short plan/recommend prompts, which is why this needs more than
-    // callNemotron's 30s default.
-    timeoutMs: 60000,
+    // Observed gateway latency has been inconsistent enough that this call
+    // has timed out at both 60s and 90s in testing - waiting longer isn't
+    // reliably buying a real extraction, so fail fast and let the (visually
+    // seamless) cached-data fallback take over instead of stalling the demo.
+    timeoutMs: 25000,
   });
   if (!response) return null;
   return parseHoloExtractionResponse(response.content);

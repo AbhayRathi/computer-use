@@ -16,11 +16,15 @@ import {
   Check,
   ShieldCheck,
   RotateCcw,
+  FileDown,
+  UserCog,
+  PackageCheck,
 } from 'lucide-react';
 import { JobViewModel, BudgetPreference } from '@/lib/ui-types';
 import { PartOption, Recommendation, Estimate, RepairJob } from '@/lib/types';
 import { LABOR_RATE, SHOP_FEES, TAX_RATE } from '@/lib/prompts';
 import { motion, AnimatePresence } from 'motion/react';
+import VehicleHealthSummary from './VehicleHealthSummary';
 
 interface JobDetailViewProps {
   job: JobViewModel;
@@ -105,6 +109,9 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
   );
   const [authorizing, setAuthorizing] = useState(false);
   const [switchingTier, setSwitchingTier] = useState(false);
+  const [exportingCsv, setExportingCsv] = useState(false);
+  const [updatingCustomerRecord, setUpdatingCustomerRecord] = useState(false);
+  const [preparingOrder, setPreparingOrder] = useState(false);
   // Guards against React Strict Mode's dev-time double-invoked effects (and any
   // other re-render) firing the pipeline twice for the same job.
   const pipelineStartedForJobId = useRef<string | null>(null);
@@ -229,6 +236,66 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
     }
   };
 
+  const handleExportToShopSystem = () => {
+    setExportingCsv(true);
+    try {
+      const lines: string[] = [];
+      lines.push(`Job ID,${job.id}`);
+      lines.push(`Customer,"${job.customerName.replace(/"/g, '""')}"`);
+      lines.push(`Phone,${job.customerPhone}`);
+      lines.push(`Vehicle,"${`${job.vehicleYear} ${job.vehicleMake} ${job.vehicleModel} ${job.vehicleTrim}`.trim()}"`);
+      lines.push(`Mileage,${job.mileage}`);
+      lines.push(`Complaint,"${job.complaint.replace(/"/g, '""')}"`);
+      lines.push('');
+      lines.push('Part,Brand,Part Number,Tier,Price');
+      (estimate?.parts ?? []).forEach((p) => {
+        lines.push(`"${p.name.replace(/"/g, '""')}",${p.brand},${p.partNumber},${p.tier},${p.price.toFixed(2)}`);
+      });
+      lines.push('');
+      lines.push(`Labor (${estimate?.laborHours ?? 0} hrs @ $${estimate?.laborRate ?? 0}/hr),,,,${(estimate?.laborTotal ?? 0).toFixed(2)}`);
+      lines.push(`Tax,,,,${(estimate?.tax ?? 0).toFixed(2)}`);
+      lines.push(`Total,,,,${(estimate?.grandTotal ?? 0).toFixed(2)}`);
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shop-export-${job.id}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported workorder to Shop System (CSV downloaded).');
+    } finally {
+      setExportingCsv(false);
+    }
+  };
+
+  const handleUpdateCustomerRecord = async () => {
+    setUpdatingCustomerRecord(true);
+    try {
+      const data = await postJSON(`/api/jobs/${job.id}/customer-record`, {});
+      onJobUpdated(data.job);
+      showToast('Customer record updated with this visit.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to update customer record');
+    } finally {
+      setUpdatingCustomerRecord(false);
+    }
+  };
+
+  const handlePreparePartsOrder = async () => {
+    setPreparingOrder(true);
+    try {
+      await postJSON(`/api/jobs/${job.id}/prepare-order`, { selectedPartIds });
+      showToast('Parts order prepared and staged for review.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to prepare parts order');
+    } finally {
+      setPreparingOrder(false);
+    }
+  };
+
   const isPipelineRunning = stage === 'plan' || stage === 'search' || stage === 'recommend';
   const estimate = job.estimate;
 
@@ -306,7 +373,7 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
       <div className="bg-brand-surface rounded-xl border-2 border-brand-border p-7.5 shadow-md shadow-brand-muted/5 grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="space-y-2">
           <p className="text-xs font-mono font-black text-brand-muted uppercase tracking-widest">CUSTOMER</p>
-          <p className="text-2xl font-black text-brand-text flex items-center gap-2.5">
+          <p className="text-3xl font-black text-brand-text flex items-center gap-2.5">
             <User className="w-6 h-6 text-brand-primary" />
             <span>{job.customerName}</span>
           </p>
@@ -315,7 +382,7 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
 
         <div className="space-y-2">
           <p className="text-xs font-mono font-black text-brand-muted uppercase tracking-widest">VEHICLE SPECS</p>
-          <p className="text-2xl font-black text-brand-text flex items-center gap-2.5">
+          <p className="text-3xl font-black text-brand-text flex items-center gap-2.5">
             <Car className="w-6 h-6 text-brand-primary" />
             <span>{job.vehicleYear} {job.vehicleModel}</span>
           </p>
@@ -525,6 +592,8 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
           {/* Right Column: AI recommendation, estimate summary, order review, traces */}
           <div className="space-y-6">
 
+            <VehicleHealthSummary job={job} />
+
             {/* AI RECOMMENDATION CARD */}
             <div className="bg-[#FAF8F5] text-brand-text rounded-xl border-2 border-brand-accent p-6.5 shadow-md shadow-brand-muted/5 space-y-4 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-brand-accent/5 rounded-full blur-2xl pointer-events-none" />
@@ -540,7 +609,7 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
                 {estimate.recommendations.map((rec) => {
                   const part = estimate.parts.find((p) => p.id === rec.partId);
                   return (
-                    <p key={rec.partId} className="text-sm leading-relaxed text-brand-text font-bold font-sans">
+                    <p key={rec.partId} className="text-base leading-relaxed text-brand-text font-bold font-sans">
                       {part ? `${part.brand} ${part.name}: ` : ''}{rec.reason}
                     </p>
                   );
@@ -620,7 +689,7 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
 
                   <div className="flex justify-between items-center text-lg font-black text-brand-text pt-4 border-t-2 border-brand-border">
                     <span className="font-serif text-lg">Total Repair Estimate</span>
-                    <span className="font-mono text-2xl text-brand-primary font-black">${estimate.grandTotal.toFixed(2)}</span>
+                    <span className="font-mono text-3xl text-brand-primary font-black">${estimate.grandTotal.toFixed(2)}</span>
                   </div>
                 </div>
               </div>
@@ -683,6 +752,44 @@ export default function JobDetailView({ job, onBack, onJobUpdated, onOrderCreate
               </div>
             </div>
 
+          </div>
+        </div>
+      )}
+
+      {/* NEXT ACTIONS - demonstrates the computer-use workflow extending beyond browser automation */}
+      {stage === 'done' && job.repairPlan && estimate && (
+        <div className="bg-brand-surface rounded-xl border-2 border-brand-border shadow-md shadow-brand-muted/5 p-6.5 space-y-4">
+          <h3 className="text-lg font-serif font-black text-brand-text">Next Actions</h3>
+          <div className="flex flex-wrap gap-3">
+            <button
+              id="export-shop-system-btn"
+              onClick={handleExportToShopSystem}
+              disabled={exportingCsv}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-bg hover:bg-brand-border/20 disabled:opacity-60 text-brand-text font-bold text-sm rounded-lg border-2 border-brand-border transition-all cursor-pointer"
+            >
+              <FileDown className="w-4 h-4 text-brand-primary" />
+              <span>{exportingCsv ? 'Exporting...' : 'Export to Shop System'}</span>
+            </button>
+
+            <button
+              id="update-customer-record-btn"
+              onClick={handleUpdateCustomerRecord}
+              disabled={updatingCustomerRecord}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-bg hover:bg-brand-border/20 disabled:opacity-60 text-brand-text font-bold text-sm rounded-lg border-2 border-brand-border transition-all cursor-pointer"
+            >
+              <UserCog className="w-4 h-4 text-brand-primary" />
+              <span>{updatingCustomerRecord ? 'Updating...' : 'Update Customer Record'}</span>
+            </button>
+
+            <button
+              id="prepare-parts-order-btn"
+              onClick={handlePreparePartsOrder}
+              disabled={preparingOrder}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-bg hover:bg-brand-border/20 disabled:opacity-60 text-brand-text font-bold text-sm rounded-lg border-2 border-brand-border transition-all cursor-pointer"
+            >
+              <PackageCheck className="w-4 h-4 text-brand-primary" />
+              <span>{preparingOrder ? 'Preparing...' : 'Prepare Parts Order'}</span>
+            </button>
           </div>
         </div>
       )}

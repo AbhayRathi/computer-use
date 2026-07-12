@@ -1,16 +1,26 @@
 [
   {
-    "name": "Marcus Vance",
+    "id": "cust-6f2dde80-f2bc-4275-aabf-8f879f9336d6",
+    "name": "Elena Cho",
+    "email": "elena.cho@gmail.com",
+    "phone": "(415) 555-0142",
     "preferredBudget": "best-value",
-    "id": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
-    "createdAt": "2026-07-12T06:24:44.878Z"
+    "createdAt": "2026-07-03T09:30:00Z"
+  },
+  {
+    "id": "cust-5c07f052-24bc-4709-8353-d9c7ee78907b",
+    "name": "Sophie Laurent",
+    "email": "sophie.laurent@outlook.com",
+    "phone": "(650) 555-0199",
+    "preferredBudget": "premium",
+    "createdAt": "2026-07-08T13:15:00Z"
   },
   {
     "name": "Marcus Vance",
-    "email": "marcus.vance@email.com",
-    "phone": "(555) 867-5309",
+    "email": "marcus.vance@gmail.com",
+    "phone": "(408) 555-0198",
     "preferredBudget": "best-value",
-    "id": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
-    "createdAt": "2026-07-12T06:55:03.961Z"
+    "id": "cust-efdb99d5-075c-413e-9157-e2147a0de69f",
+    "createdAt": "2026-07-12T21:48:28.063Z"
   }
 ]

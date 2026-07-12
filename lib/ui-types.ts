@@ -27,6 +27,14 @@ export interface JobViewModel {
   repairPlan: RepairPlan | null;
   estimate: Estimate | null;
   agentTrace: AgentTraceStep[];
+  // Vehicle Health Summary fields, populated by the mocked VIN/plate lookup.
+  vin: string;
+  licensePlate: string;
+  previousVisits: number | null;
+  previousRepairs: string[];
+  tireCondition: string;
+  brakeHistory: string;
+  batteryAge: string;
 }
 
 export interface CustomerViewModel {
@@ -65,4 +73,11 @@ export interface NewJobFormData {
   mileage: number;
   complaint: string;
   budgetPreference: BudgetPreference;
+  vin?: string;
+  licensePlate?: string;
+  previousVisits?: number;
+  previousRepairs?: string[];
+  tireCondition?: string;
+  brakeHistory?: string;
+  batteryAge?: string;
 }

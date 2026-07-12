@@ -106,6 +106,8 @@ export async function POST(request: NextRequest) {
     recommendationSummary: aiResult?.recommendationSummary,
     reasoning: aiResult?.reasoning,
     riskNotes: aiResult?.riskNotes,
+    repairWorthiness: aiResult?.repairWorthiness,
+    futureMaintenanceNotes: aiResult?.futureMaintenanceNotes,
     estimateTotal: aiResult?.estimateTotal,
     confidence: aiResult?.confidence,
   };

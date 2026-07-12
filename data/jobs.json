@@ -1,34 +1,369 @@
 [
   {
-    "customerId": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
-    "vehicleId": "veh-69aa89e7-349b-4c28-83d9-61d2f646d42c",
+    "id": "job-a1748ae3-f736-4b43-bb6e-62b462ec76f2",
+    "customerId": "cust-6f2dde80-f2bc-4275-aabf-8f879f9336d6",
+    "vehicleId": "veh-65132d6e-ca16-40ac-acda-2f30e99dec0e",
     "customer": {
-      "name": "Marcus Vance",
+      "id": "cust-6f2dde80-f2bc-4275-aabf-8f879f9336d6",
+      "name": "Elena Cho",
+      "email": "elena.cho@gmail.com",
+      "phone": "(415) 555-0142",
       "preferredBudget": "best-value",
-      "id": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
-      "createdAt": "2026-07-12T06:24:44.878Z"
+      "createdAt": "2026-07-03T09:30:00Z",
+      "notes": "[7/12/2026, 2:20:32 PM] Early-stage front brake pad wear - estimate $157.40"
     },
     "vehicle": {
-      "id": "veh-69aa89e7-349b-4c28-83d9-61d2f646d42c",
-      "customerId": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
-      "year": 2017,
-      "make": "Honda",
-      "model": "Accord",
-      "trim": "LX",
-      "mileage": 128400
+      "id": "veh-65132d6e-ca16-40ac-acda-2f30e99dec0e",
+      "customerId": "cust-6f2dde80-f2bc-4275-aabf-8f879f9336d6",
+      "year": 2019,
+      "make": "Toyota",
+      "model": "Camry",
+      "trim": "SE",
+      "mileage": 54200,
+      "vin": "4T1BF1FK5KU123456",
+      "licensePlate": "7CAM219",
+      "previousVisits": 2,
+      "previousRepairs": [
+        "Tire rotation (Mar 2025)",
+        "Battery terminal cleaning (Nov 2024)"
+      ],
+      "tireCondition": "All four tires at 7/32 in, even wear",
+      "brakeHistory": "No brake service on record",
+      "batteryAge": "2 years"
     },
-    "complaint": "High-pitched squealing from front wheels when braking",
-    "status": "quoting",
-    "id": "job-a29903c3-7f14-4593-b826-9f46a5845b87",
-    "createdAt": "2026-07-12T06:24:44.878Z",
-    "updatedAt": "2026-07-12T06:40:13.075Z",
+    "complaint": "Soft brake pedal feel and mild vibration when braking above 45mph.",
+    "status": "approved",
     "repairPlan": {
-      "diagnosis": "Worn front brake pads with wear indicator contacting rotor, possibly glazed rotors Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
+      "diagnosis": "Customer reported a soft brake pedal and mild vibration under braking above 45mph. Inspection points to early-stage front pad wear consistent with mileage; rotors within spec.",
+      "recommendedActions": [
+        "Replace front brake pads",
+        "Inspect and clean caliper slide pins",
+        "Test drive to confirm pedal feel"
+      ],
+      "parts": [
+        {
+          "id": "part-ceaed443-5dd0-4c81-a73a-b6b08c9c46d5",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "BC1041",
+          "brand": "Bosch QuietCast",
+          "category": "Front Brake Pads",
+          "price": 34.99,
+          "rating": 4.5,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
+        }
+      ],
+      "laborHours": 1,
+      "urgency": "medium",
+      "repairCategory": "Brakes",
+      "likelyIssue": "Early-stage front brake pad wear",
+      "partsNeeded": [
+        "Front brake pads"
+      ],
+      "supplierSearchPrompt": "2019 Toyota Camry SE front brake pads best value",
+      "advisorNotes": "No rotor resurfacing needed at this time; revisit at next service if pedal feel changes.",
+      "safetyNotes": "Braking performance currently within safe range; not urgent but worth addressing this visit.",
+      "confidence": 0.81
+    },
+    "estimate": {
+      "parts": [
+        {
+          "id": "part-ceaed443-5dd0-4c81-a73a-b6b08c9c46d5",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "BC1041",
+          "brand": "Bosch QuietCast",
+          "category": "Front Brake Pads",
+          "price": 34.99,
+          "rating": 4.5,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
+        }
+      ],
+      "partsTotal": 34.99,
+      "laborRate": 95,
+      "laborHours": 1,
+      "laborTotal": 95,
+      "shopFees": 15,
+      "tax": 12.41,
+      "grandTotal": 157.4,
+      "recommendations": [
+        {
+          "partId": "part-ceaed443-5dd0-4c81-a73a-b6b08c9c46d5",
+          "reason": "Bosch QuietCast offers strong noise reduction and reliable stopping power at a fair price for the best-value tier.",
+          "confidence": 0.88,
+          "tier": "best-value"
+        }
+      ],
+      "recommendationSummary": "Replace front brake pads with Bosch QuietCast ceramic pads; no rotor work needed yet.",
+      "reasoning": "Mileage and inspection notes indicate early wear rather than a safety-critical issue. Camry's service history shows only routine maintenance, so pads alone should resolve the complaint.",
+      "riskNotes": [
+        "Revisit rotor condition if pedal softness returns after pad replacement."
+      ],
+      "repairWorthiness": "Good condition; this repair is straightforward and well worth doing given the vehicle's low mileage and clean service history.",
+      "futureMaintenanceNotes": "Battery is 2 years old and in good shape; next service should include a standard brake fluid check.",
+      "estimateTotal": 157.4,
+      "confidence": 0.88
+    },
+    "agentTrace": [
+      {
+        "id": "trace-b255d34f-91c6-42d9-8a05-a50ddc534df4",
+        "timestamp": "2026-07-03T09:45:00Z",
+        "action": "navigate",
+        "description": "Opened RockAuto.com and selected 2019 Toyota Camry SE",
+        "result": "Vehicle catalog loaded",
+        "duration": 2400
+      },
+      {
+        "id": "trace-2dc8d89f-d1c8-4e7c-b155-f454685c18e3",
+        "timestamp": "2026-07-03T09:47:00Z",
+        "action": "search",
+        "description": "Searched Brakes > Brake Pad category",
+        "result": "Found 9 front brake pad options",
+        "duration": 2100
+      },
+      {
+        "id": "trace-da8abeed-d4c7-4285-bd8a-9d6c5c537a8d",
+        "timestamp": "2026-07-03T09:49:00Z",
+        "action": "extract",
+        "description": "Captured tier options: Economy ($19.99), Best-Value ($34.99), Premium ($64.99)",
+        "result": "3 tiers captured",
+        "duration": 3100
+      },
+      {
+        "id": "trace-5e2efd62-68d2-47dc-8f05-b97331506f02",
+        "timestamp": "2026-07-03T09:52:00Z",
+        "action": "analyze",
+        "description": "Matched best-value tier to customer budget preference",
+        "result": "Selected Bosch QuietCast BC1041",
+        "duration": 900
+      }
+    ],
+    "createdAt": "2026-07-03T09:30:00Z",
+    "updatedAt": "2026-07-12T21:20:32.489Z"
+  },
+  {
+    "id": "job-f44a114e-230b-4e1a-8d41-4b3c80bb8a91",
+    "customerId": "cust-5c07f052-24bc-4709-8353-d9c7ee78907b",
+    "vehicleId": "veh-a183f5c9-fea2-4073-8d1c-d79419cd3d9d",
+    "customer": {
+      "id": "cust-5c07f052-24bc-4709-8353-d9c7ee78907b",
+      "name": "Sophie Laurent",
+      "email": "sophie.laurent@outlook.com",
+      "phone": "(650) 555-0199",
+      "preferredBudget": "premium",
+      "createdAt": "2026-07-08T13:15:00Z"
+    },
+    "vehicle": {
+      "id": "veh-a183f5c9-fea2-4073-8d1c-d79419cd3d9d",
+      "customerId": "cust-5c07f052-24bc-4709-8353-d9c7ee78907b",
+      "year": 2021,
+      "make": "Audi",
+      "model": "A4",
+      "trim": "Quattro Premium",
+      "mileage": 29000,
+      "vin": "WAUENAF47MA123456",
+      "licensePlate": "3AUDIA4",
+      "previousVisits": 1,
+      "previousRepairs": [
+        "Factory-scheduled 20k service (Jun 2024)"
+      ],
+      "tireCondition": "All tires like-new, 8/32 in",
+      "brakeHistory": "Original pads, no service needed yet",
+      "batteryAge": "1 year"
+    },
+    "complaint": "Faint metallic squeal on light braking, noticed over the past week.",
+    "status": "approved",
+    "repairPlan": {
+      "diagnosis": "Customer reported a faint metallic squeal on light braking. Inspection shows the factory wear indicator making light contact with the rotor - early warning stage, not yet a safety issue given the vehicle's low mileage.",
+      "recommendedActions": [
+        "Replace front brake pads preemptively",
+        "Replace front brake rotors to match premium pad set",
+        "Test drive to confirm noise is resolved"
+      ],
+      "parts": [
+        {
+          "id": "part-7ac84fd2-2dc9-48b9-8537-8d38dd3f44cd",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "HB787Z.582",
+          "brand": "Hawk Performance",
+          "category": "Front Brake Pads",
+          "price": 72.99,
+          "rating": 4.9,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        },
+        {
+          "id": "part-dca2a77e-2f59-4956-b903-89dad2997a07",
+          "name": "Front Brake Rotor - Drilled & Slotted",
+          "partNumber": "AR82134XL",
+          "brand": "PowerStop",
+          "category": "Front Brake Rotors",
+          "price": 84.99,
+          "rating": 4.8,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        }
+      ],
+      "laborHours": 1.5,
+      "urgency": "medium",
+      "repairCategory": "Brakes",
+      "likelyIssue": "Early-stage front pad wear indicator contact",
+      "partsNeeded": [
+        "Front brake pads",
+        "Front brake rotors"
+      ],
+      "supplierSearchPrompt": "2021 Audi A4 Quattro Premium front brake pads and rotors premium",
+      "advisorNotes": "Vehicle is well-maintained with a clean service history; this is a proactive replacement rather than an urgent safety repair.",
+      "safetyNotes": "No reduction in braking performance observed; noise is an early wear indicator, not an immediate risk.",
+      "confidence": 0.85
+    },
+    "estimate": {
+      "parts": [
+        {
+          "id": "part-7ac84fd2-2dc9-48b9-8537-8d38dd3f44cd",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "HB787Z.582",
+          "brand": "Hawk Performance",
+          "category": "Front Brake Pads",
+          "price": 72.99,
+          "rating": 4.9,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        },
+        {
+          "id": "part-dca2a77e-2f59-4956-b903-89dad2997a07",
+          "name": "Front Brake Rotor - Drilled & Slotted",
+          "partNumber": "AR82134XL",
+          "brand": "PowerStop",
+          "category": "Front Brake Rotors",
+          "price": 84.99,
+          "rating": 4.8,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        }
+      ],
+      "partsTotal": 157.98,
+      "laborRate": 95,
+      "laborHours": 1.5,
+      "laborTotal": 142.5,
+      "shopFees": 15,
+      "tax": 26.82,
+      "grandTotal": 342.3,
+      "recommendations": [
+        {
+          "partId": "part-7ac84fd2-2dc9-48b9-8537-8d38dd3f44cd",
+          "reason": "Hawk Performance pads match the Audi's premium budget preference and provide strong, quiet stopping power.",
+          "confidence": 0.9,
+          "tier": "premium"
+        },
+        {
+          "partId": "part-dca2a77e-2f59-4956-b903-89dad2997a07",
+          "reason": "PowerStop drilled & slotted rotors pair well with premium pads and support future spirited driving.",
+          "confidence": 0.86,
+          "tier": "premium"
+        }
+      ],
+      "recommendationSummary": "Proactively replace front pads and rotors with a premium Hawk Performance + PowerStop set given the customer's premium preference and the vehicle's low mileage.",
+      "reasoning": "The wear indicator contact is an early warning, not a safety emergency, but with only 29,000 miles and a spotless service history, a premium proactive replacement protects the vehicle's condition and matches the customer's stated budget preference.",
+      "riskNotes": [
+        "No urgent risk at this mileage; repair can be scheduled rather than requiring same-day service."
+      ],
+      "repairWorthiness": "Excellent condition; this is a proactive, worthwhile repair given the vehicle's low mileage and clean history - no reason to delay or consider anything more drastic.",
+      "futureMaintenanceNotes": "Tires and battery are both newer and in great shape; next service should be a routine inspection only.",
+      "estimateTotal": 342.3,
+      "confidence": 0.88
+    },
+    "agentTrace": [
+      {
+        "id": "trace-91220763-5a50-4258-bf75-bcddd651c322",
+        "timestamp": "2026-07-08T13:30:00Z",
+        "action": "navigate",
+        "description": "Opened RockAuto.com and selected 2021 Audi A4 Quattro Premium",
+        "result": "Vehicle catalog loaded",
+        "duration": 2200
+      },
+      {
+        "id": "trace-a6e40acb-bfb1-4b65-b905-a58f7fd466b8",
+        "timestamp": "2026-07-08T13:32:00Z",
+        "action": "search",
+        "description": "Searched Brakes > Brake Pad and Brake Rotor categories",
+        "result": "Found 10 pad options and 7 rotor options",
+        "duration": 3400
+      },
+      {
+        "id": "trace-60ef1eb2-49ae-4124-912d-d51a2903148d",
+        "timestamp": "2026-07-08T13:36:00Z",
+        "action": "extract",
+        "description": "Captured premium tier options for pads and rotors",
+        "result": "Hawk Performance $72.99, PowerStop $84.99",
+        "duration": 3900
+      },
+      {
+        "id": "trace-8771ba6d-7e28-416e-93e6-9c609037b95b",
+        "timestamp": "2026-07-08T13:40:00Z",
+        "action": "analyze",
+        "description": "Matched premium tier to customer budget preference",
+        "result": "Selected Hawk Performance + PowerStop set",
+        "duration": 1100
+      }
+    ],
+    "createdAt": "2026-07-08T13:15:00Z",
+    "updatedAt": "2026-07-08T13:42:00Z"
+  },
+  {
+    "customerId": "cust-efdb99d5-075c-413e-9157-e2147a0de69f",
+    "vehicleId": "veh-f8639bc2-4e9d-4cb2-b877-44a3a0d17370",
+    "customer": {
+      "name": "Marcus Vance",
+      "email": "marcus.vance@gmail.com",
+      "phone": "(408) 555-0198",
+      "preferredBudget": "best-value",
+      "id": "cust-efdb99d5-075c-413e-9157-e2147a0de69f",
+      "createdAt": "2026-07-12T21:48:28.063Z"
+    },
+    "vehicle": {
+      "id": "veh-f8639bc2-4e9d-4cb2-b877-44a3a0d17370",
+      "customerId": "cust-efdb99d5-075c-413e-9157-e2147a0de69f",
+      "year": 2020,
+      "make": "BMW",
+      "model": "330i",
+      "trim": "M Sport",
+      "mileage": 42100,
+      "vin": "WBA5R7C50LFH12345",
+      "licensePlate": "7BMW330",
+      "previousVisits": 2,
+      "previousRepairs": [
+        "Oil service (Feb 2025)",
+        "Brake fluid flush (Aug 2024)"
+      ],
+      "tireCondition": "Run-flat tires at 6/32 in, even wear",
+      "brakeHistory": "Front pads last replaced ~35,000 miles ago",
+      "batteryAge": "2 years"
+    },
+    "complaint": "High-pitched squealing from the front of the vehicle when applying brakes. High heat noticed on rims after driving.",
+    "status": "approved",
+    "id": "job-a998dee0-af22-47e9-8ff9-dd9fa00b8bfc",
+    "createdAt": "2026-07-12T21:48:28.064Z",
+    "updatedAt": "2026-07-12T21:51:17.687Z",
+    "repairPlan": {
+      "diagnosis": "Possible worn brake pads, glazed rotors, or sticking caliper causing brake drag, squeal, and excessive heat. Recommend inspecting front brake pad thickness, rotor condition for scoring or warping, checking caliper slide pins for free movement and lubrication. Replace pads and hardware, resurface or replace rotors if beyond specification. Bed-in new pads per manufacturer procedure.",
       "recommendedActions": [
         "Source and install: Front brake pads",
-        "Source and install: Front brake rotors (if worn or glazed)",
-        "Source and install: Brake hardware kit (clips, slides)",
-        "Source and install: Brake lubricant"
+        "Source and install: Front brake rotors (if worn or scored)",
+        "Source and install: Brake hardware kit",
+        "Source and install: Brake grease"
       ],
       "parts": [
         {
@@ -112,17 +447,17 @@
       ],
       "laborHours": 1.5,
       "urgency": "medium",
-      "repairCategory": "Brake Service",
-      "likelyIssue": "Worn front brake pads with wear indicator contacting rotor, possibly glazed rotors",
+      "repairCategory": "Brakes",
+      "likelyIssue": "Possible worn brake pads, glazed rotors, or sticking caliper causing brake drag, squeal, and excessive heat.",
       "partsNeeded": [
         "Front brake pads",
-        "Front brake rotors (if worn or glazed)",
-        "Brake hardware kit (clips, slides)",
-        "Brake lubricant"
+        "Front brake rotors (if worn or scored)",
+        "Brake hardware kit",
+        "Brake grease"
       ],
-      "supplierSearchPrompt": "2017 Honda Accord LX front brake pads and rotors best value",
-      "advisorNotes": "Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
-      "safetyNotes": "Brakes are critical safety components. Ensure proper torque and break-in procedure after service.",
+      "supplierSearchPrompt": "2020 BMW 330i front brake pads and rotors best value aftermarket",
+      "advisorNotes": "Recommend inspecting front brake pad thickness, rotor condition for scoring or warping, checking caliper slide pins for free movement and lubrication. Replace pads and hardware, resurface or replace rotors if beyond specification. Bed-in new pads per manufacturer procedure.",
+      "safetyNotes": "Ensure brake system is properly inspected and test driven after repair to confirm proper brake pedal feel, no pulling, and normal operating temperatures. Do not drive if braking performance is compromised.",
       "confidence": 0.85
     },
     "agentTrace": [
@@ -181,220 +516,69 @@
         "description": "Analyzing options against customer budget preference (best-value)",
         "result": "Recommended: Bosch QuietCast pads + ACDelco Advantage rotors. Total parts: $176.56",
         "duration": 1200
-      }
-    ]
-  },
-  {
-    "customerId": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
-    "vehicleId": "veh-2e3cd8f6-0851-4f24-9e6e-9a0ddccfd372",
-    "customer": {
-      "name": "Marcus Vance",
-      "email": "marcus.vance@email.com",
-      "phone": "(555) 867-5309",
-      "preferredBudget": "best-value",
-      "id": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
-      "createdAt": "2026-07-12T06:55:03.961Z"
-    },
-    "vehicle": {
-      "id": "veh-2e3cd8f6-0851-4f24-9e6e-9a0ddccfd372",
-      "customerId": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
-      "year": 2017,
-      "make": "Honda",
-      "model": "Accord",
-      "trim": "LX",
-      "mileage": 128400
-    },
-    "complaint": "High-pitched squealing from front wheels when braking",
-    "status": "approved",
-    "id": "job-308e5847-8ddd-48c6-b4fd-8f79d36e3f30",
-    "createdAt": "2026-07-12T06:55:03.961Z",
-    "updatedAt": "2026-07-12T08:19:18.624Z",
-    "repairPlan": {
-      "diagnosis": "Worn front brake pads causing wear indicator contact with rotor (squeal) High-pitched squeal during braking is commonly caused by the brake pad wear indicator contacting the rotor, indicating pads are near end of life. Recommend inspecting front brake pads and rotors; replace pads and hardware, and resurface or replace rotors if they are below minimum thickness or show excessive wear/grooving. Ensure proper lubrication of hardware and shims to prevent noise recurrence.",
-      "recommendedActions": [
-        "Source and install: Front brake pads (OEM or aftermarket)",
-        "Source and install: Front brake hardware kit (clips, shims)"
-      ],
-      "parts": [
-        {
-          "id": "part-6895067d-c064-4d54-9335-8901cc587dac",
-          "name": "Ceramic Brake Pads with Hardware",
-          "partNumber": "TN914H",
-          "brand": "TOP NOTCH",
-          "category": "Front Brake Pads",
-          "price": 23.79,
-          "source": "RockAuto",
-          "tier": "best-value",
-          "inStock": true
-        },
-        {
-          "id": "part-af6c98bb-31a2-4e98-88e0-86ab75843093",
-          "name": "Quickstop Semi-Metallic Brake Pads with Hardware",
-          "partNumber": "ZX914",
-          "brand": "WAGNER",
-          "category": "Front Brake Pads",
-          "price": 23.79,
-          "source": "RockAuto",
-          "tier": "best-value",
-          "inStock": true
-        }
-      ],
-      "laborHours": 1.5,
-      "urgency": "medium",
-      "repairCategory": "Brakes",
-      "likelyIssue": "Worn front brake pads causing wear indicator contact with rotor (squeal)",
-      "partsNeeded": [
-        "Front brake pads (OEM or aftermarket)",
-        "Front brake hardware kit (clips, shims)"
-      ],
-      "supplierSearchPrompt": "2017 Honda Accord LX front brake pads and hardware kit best value",
-      "advisorNotes": "High-pitched squeal during braking is commonly caused by the brake pad wear indicator contacting the rotor, indicating pads are near end of life. Recommend inspecting front brake pads and rotors; replace pads and hardware, and resurface or replace rotors if they are below minimum thickness or show excessive wear/grooving. Ensure proper lubrication of hardware and shims to prevent noise recurrence.",
-      "safetyNotes": "Brake system is safety-critical; reduced braking performance or unusual noises should be inspected promptly. Do not drive if grinding or reduced braking feel is noticed.",
-      "confidence": 0.85
-    },
-    "agentTrace": [
-      {
-        "id": "trace-001",
-        "timestamp": "2026-07-10T09:05:00Z",
-        "action": "navigate",
-        "description": "Opening RockAuto.com catalog",
-        "result": "Successfully loaded RockAuto homepage",
-        "duration": 2100
-      },
-      {
-        "id": "trace-002",
-        "timestamp": "2026-07-10T09:05:03Z",
-        "action": "search",
-        "description": "Selecting vehicle: 2017 Honda Accord LX 2.4L",
-        "result": "Vehicle selected, catalog loaded",
-        "duration": 3400
-      },
-      {
-        "id": "trace-003",
-        "timestamp": "2026-07-10T09:05:07Z",
-        "action": "navigate",
-        "description": "Navigating to Brakes & Brake Parts > Brake Pad",
-        "result": "Found 14 brake pad options for 2017 Honda Accord",
-        "duration": 2800
-      },
-      {
-        "id": "trace-004",
-        "timestamp": "2026-07-10T09:05:10Z",
-        "action": "extract",
-        "description": "Extracting brake pad options with pricing and ratings",
-        "result": "Captured 3 tier options: Economy ($22.79), Best-Value ($38.49), Premium ($72.99)",
-        "duration": 4200
-      },
-      {
-        "id": "trace-005",
-        "timestamp": "2026-07-10T09:05:15Z",
-        "action": "navigate",
-        "description": "Navigating to Brakes & Brake Parts > Brake Rotor",
-        "result": "Found 11 brake rotor options for 2017 Honda Accord",
-        "duration": 2600
-      },
-      {
-        "id": "trace-006",
-        "timestamp": "2026-07-10T09:05:18Z",
-        "action": "extract",
-        "description": "Extracting rotor options with pricing and ratings",
-        "result": "Captured 3 tier options: Economy ($29.99), Best-Value ($49.79), Premium ($84.99)",
-        "duration": 3800
-      },
-      {
-        "id": "trace-007",
-        "timestamp": "2026-07-10T09:05:22Z",
-        "action": "analyze",
-        "description": "Analyzing options against customer budget preference (best-value)",
-        "result": "Recommended: Bosch QuietCast pads + ACDelco Advantage rotors. Total parts: $176.56",
-        "duration": 1200
-      },
-      {
-        "id": "trace-57f6536f-2c7c-480e-8d8b-bb2d035dbf7b",
-        "timestamp": "2026-07-12T08:05:45.123Z",
-        "action": "search",
-        "description": "Search RockAuto.com for front brake pads and hardware kit for 2017 Honda Accord LX",
-        "result": "Found multiple compatible parts"
-      },
-      {
-        "id": "trace-71e1f69a-5a6d-4a4b-9c51-435be0bcce1b",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "filter",
-        "description": "Filter results to Best-Value (Daily Driver) quality tier",
-        "result": "Narrowed to Best-Value tier options"
-      },
-      {
-        "id": "trace-5e1aaec5-7d75-411c-8fa5-3bea2f335aac",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "extract",
-        "description": "Extract details for TOP NOTCH TN914H ceramic brake pads with hardware",
-        "result": "Part number TN914H, price $23.79, specifications collected: inner pad height 56.5mm, thickness 16.9mm, width 141.6mm, mounting hardware included, pad shims included, wear sensor (steel), ECE R90 certified"
-      },
-      {
-        "id": "trace-370eeaf6-5b60-4374-9cc8-10f76b68dc7f",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "extract",
-        "description": "Extract details for WAGNER ZX914 quickstop semi-metallic brake pads with hardware",
-        "result": "Part number ZX914, price $23.79, specifications collected: abutment clips included, chamfered edges, friction material semi-metallic, inner/outer pad thickness 0.645 in, pad shims included, wear sensor (mechanical), slotted, zero copper formulation"
-      },
-      {
-        "id": "trace-7d9e7280-1593-4502-8e35-f93dcc5d6f24",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "verify",
-        "description": "Verify compatibility with 2017 Honda Accord 2.4L4 LX front brakes",
-        "result": "Both parts confirmed compatible with vehicle application"
-      },
-      {
-        "id": "trace-31dec522-d2eb-4d4b-954f-6e64786f1235",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "check",
-        "description": "Check for estimated delivery information",
-        "result": "No estimated delivery times displayed in transcript"
-      },
-      {
-        "id": "trace-968a8167-8853-4901-9caa-e4f630cd714b",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "compile",
-        "description": "Compile final list of validated options",
-        "result": "2 parts collected in Best-Value tier"
-      },
-      {
-        "id": "trace-62bc5225-1a76-4e7b-befd-a168085ebfb7",
-        "timestamp": "2026-07-12T08:05:45.124Z",
-        "action": "conclude",
-        "description": "Conclude search without making a purchase",
-        "result": "Parts lookup completed, no transaction performed"
       }
     ],
     "estimate": {
       "parts": [
         {
-          "id": "part-6895067d-c064-4d54-9335-8901cc587dac",
-          "name": "Ceramic Brake Pads with Hardware",
-          "partNumber": "TN914H",
-          "brand": "TOP NOTCH",
+          "id": "part-002",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "BC1506",
+          "brand": "Bosch QuietCast",
           "category": "Front Brake Pads",
-          "price": 23.79,
+          "price": 38.49,
+          "rating": 4.6,
           "source": "RockAuto",
           "tier": "best-value",
-          "inStock": true
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
+        },
+        {
+          "id": "part-005",
+          "name": "Front Brake Rotor",
+          "partNumber": "AR85134EVC",
+          "brand": "ACDelco Advantage",
+          "category": "Front Brake Rotors",
+          "price": 49.79,
+          "rating": 4.5,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
         }
       ],
-      "partsTotal": 23.79,
+      "partsTotal": 88.28,
       "laborRate": 95,
       "laborHours": 1.5,
       "laborTotal": 142.5,
       "shopFees": 15,
-      "tax": 15.41,
-      "grandTotal": 196.7,
+      "tax": 20.89,
+      "grandTotal": 266.67,
       "recommendations": [
         {
-          "partId": "part-6895067d-c064-4d54-9335-8901cc587dac",
-          "reason": "TOP NOTCH Ceramic Brake Pads with Hardware matches the best-value tier at $23.79.",
-          "confidence": 0.75,
+          "partId": "part-002",
+          "reason": "Vehicle has 42,100 miles with front pads last replaced ~35k miles ago (~7k miles wear). Symptoms of high-pitched squeal and excessive heat after braking suggest glazed pads or dragging brakes. Given budget preference for best value, Bosch QuietCast pads and ACDelco Advantage rotors provide good performance and value. Labor for front pad and rotor replacement estimated at 1.5 hours.",
+          "confidence": 0.88,
+          "tier": "best-value"
+        },
+        {
+          "partId": "part-005",
+          "reason": "Vehicle has 42,100 miles with front pads last replaced ~35k miles ago (~7k miles wear). Symptoms of high-pitched squeal and excessive heat after braking suggest glazed pads or dragging brakes. Given budget preference for best value, Bosch QuietCast pads and ACDelco Advantage rotors provide good performance and value. Labor for front pad and rotor replacement estimated at 1.5 hours.",
+          "confidence": 0.88,
           "tier": "best-value"
         }
-      ]
+      ],
+      "recommendationSummary": "Replace front brake pads and rotors with best-value ceramic pads and rotors to resolve squeal and overheating.",
+      "reasoning": "Vehicle has 42,100 miles with front pads last replaced ~35k miles ago (~7k miles wear). Symptoms of high-pitched squeal and excessive heat after braking suggest glazed pads or dragging brakes. Given budget preference for best value, Bosch QuietCast pads and ACDelco Advantage rotors provide good performance and value. Labor for front pad and rotor replacement estimated at 1.5 hours.",
+      "riskNotes": [
+        "If brake drag is due to caliper issues, replacing pads/rotors may not resolve heat issue.",
+        "If rotors are only glazed, resurfacing could suffice but budget rotors offer reliable performance.",
+        "Improper bedding-in of new pads could cause recurrence of squeal."
+      ],
+      "repairWorthiness": "Fair condition vehicle with moderate mileage; this brake service is worthwhile and avoids further damage.",
+      "futureMaintenanceNotes": "Expect brake pad replacement again in ~30,000 miles; monitor brake fluid level and consider caliper inspection if heat persists.",
+      "estimateTotal": 245.78,
+      "confidence": 0.88
     }
   }
 ]

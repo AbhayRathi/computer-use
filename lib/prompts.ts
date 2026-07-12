@@ -159,12 +159,19 @@ as the very last thing you output. Nothing may come after it.`;
 
 export function buildHoloSearchPrompt(job: RepairJob): string {
   const { vehicle } = job;
+  // Deliberately scoped to exactly one part, first-match, no tier hunting.
+  // Most of the live run time was Holo scrolling to find a specific
+  // tier/quality banner (Economy/Daily Driver/Premium) on unfamiliar catalog
+  // layouts (observed directly during testing: 6-9 min just for that). For a
+  // short recorded demo, grabbing the very first matching result instead of
+  // verifying tier placement cuts this down to roughly 30s-1min.
+  const firstPart = job.repairPlan?.partsNeeded?.[0] ?? "front brake pads";
   const specifics =
-    job.repairPlan?.supplierSearchPrompt ||
     `Search RockAuto.com for parts for a ${vehicle.year} ${vehicle.make} ${vehicle.model}` +
-      `${vehicle.trim ? " " + vehicle.trim : ""}. Recommended repair actions: ` +
-      `${job.repairPlan?.recommendedActions.join("; ") ?? job.complaint}. ` +
-      `Return economy, best-value, and premium tier options per part category.`;
+    `${vehicle.trim ? " " + vehicle.trim : ""}.\n` +
+    `Find exactly ONE part: "${firstPart}". Do not search any other part category (no rotors, no hardware kits, no other items). ` +
+    `Do NOT scroll to compare tiers or verify pricing tiers - as soon as the results page loads and you see the very FIRST matching part with a price, immediately call answer() with that part and STOP. Speed matters more than finding the "best" option here.\n` +
+    `Do not enter a zip code, shipping address, or any location info. Do not click "remember me," sign up, log in, or interact with any account/newsletter/cookie popup. Do not add anything to a cart. Do not click into the part's detail page for more specs. The moment you can see a name and a price for one matching part on the results list, that is enough - call answer() right then, before doing anything else on the page.`;
 
   return `${HOLO_SUPPLIER_SEARCH_SYSTEM_PROMPT}\n\n${specifics}`;
 }
@@ -285,18 +292,24 @@ export function parseHoloExtractionResponse(content: string): HoloSearchAIResult
 // --- 3. recommendationPrompt ---
 
 export const RECOMMENDATION_SYSTEM_PROMPT = `You are AutoPilot AI, helping a service advisor choose parts and prepare a customer estimate.
-Given repair plan, vehicle, complaint, budget preference, and supplier part options:
+Given repair plan, vehicle, complaint, budget preference, supplier part options, and the vehicle's service history:
+- consider mileage, previous repairs, previous visit count, brake history, tire condition, battery age, customer budget, and your own estimate of overall vehicle condition
 - select the best part option
-- explain the tradeoff
+- explain the tradeoff (repair worthiness): is this repair worth investing in given the vehicle's age/condition/history, or should the advisor consider delaying expensive work or discussing vehicle replacement instead
 - calculate labor and estimate
 - flag risks
+- note any future maintenance the service history suggests will likely be needed soon
 - require human approval before ordering
+Never present any of this as an absolute fact or a guarantee - always explain your reasoning so a human advisor can judge it.
+Your entire reply must be one valid JSON object. Never use a raw " character inside a string value (write measurements like inches as "in", not "); escape any quote you do need with \".
 Return strict JSON only with:
 {
   "selectedPartIds": string[],
   "recommendationSummary": string,
   "reasoning": string,
   "riskNotes": string[],
+  "repairWorthiness": string,
+  "futureMaintenanceNotes": string,
   "laborHours": number,
   "laborRate": number,
   "partsTotal": number,
@@ -304,13 +317,17 @@ Return strict JSON only with:
   "tax": number,
   "estimateTotal": number,
   "confidence": number
-}`;
+}
+"repairWorthiness" is a short 1-2 sentence overall condition/worthiness judgment (e.g. "Fair condition; this repair is worthwhile, but avoid major drivetrain investment given mileage."). If appropriate given the vehicle's history, it's fine to recommend delaying an expensive repair or considering vehicle replacement instead - just explain why.
+"futureMaintenanceNotes" is a short note on what the service history suggests will likely need attention soon.`;
 
 interface RecommendationAIResult {
   selectedPartIds: string[];
   recommendationSummary: string;
   reasoning: string;
   riskNotes: string[];
+  repairWorthiness?: string;
+  futureMaintenanceNotes?: string;
   laborHours: number;
   laborRate: number;
   partsTotal: number;
@@ -318,6 +335,18 @@ interface RecommendationAIResult {
   tax: number;
   estimateTotal: number;
   confidence: number;
+}
+
+function describeVehicleHistory(job: RepairJob): string {
+  const { vehicle } = job;
+  const lines: string[] = [];
+  if (vehicle.mileage) lines.push(`Mileage: ${vehicle.mileage.toLocaleString()} miles.`);
+  if (vehicle.previousVisits !== undefined) lines.push(`Previous shop visits: ${vehicle.previousVisits}.`);
+  if (vehicle.previousRepairs?.length) lines.push(`Previous repairs: ${vehicle.previousRepairs.join("; ")}.`);
+  if (vehicle.brakeHistory) lines.push(`Brake history: ${vehicle.brakeHistory}.`);
+  if (vehicle.tireCondition) lines.push(`Tire condition: ${vehicle.tireCondition}.`);
+  if (vehicle.batteryAge) lines.push(`Battery age: ${vehicle.batteryAge}.`);
+  return lines.length ? lines.join("\n") : "No service history on file.";
 }
 
 export function buildRecommendMessages(job: RepairJob, sourcedParts: PartOption[]): NemotronMessage[] {
@@ -329,6 +358,7 @@ export function buildRecommendMessages(job: RepairJob, sourcedParts: PartOption[
         `Vehicle: ${job.vehicle.year} ${job.vehicle.make} ${job.vehicle.model}.\n` +
         `Complaint: "${job.complaint}"\n` +
         `Budget preference: ${job.customer.preferredBudget}.\n` +
+        `Service history:\n${describeVehicleHistory(job)}\n` +
         `Available part options:\n` +
         sourcedParts
           .map((p) => `- id=${p.id} ${p.brand} ${p.name} (${p.tier}) $${p.price.toFixed(2)}, category=${p.category}`)
@@ -349,6 +379,9 @@ export function parseRecommendResponse(content: string): RecommendationAIResult 
       typeof parsed.laborHours === "number" &&
       typeof parsed.confidence === "number"
     ) {
+      // repairWorthiness/futureMaintenanceNotes are bonus fields, not
+      // required for validation - an otherwise-valid response shouldn't be
+      // discarded just because the model omitted these two extra strings.
       return parsed;
     }
     return null;

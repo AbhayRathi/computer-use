@@ -22,6 +22,12 @@ interface CreateJobBody {
     trim?: string;
     mileage?: number;
     vin?: string;
+    licensePlate?: string;
+    previousVisits?: number;
+    previousRepairs?: string[];
+    tireCondition?: string;
+    brakeHistory?: string;
+    batteryAge?: string;
   };
   complaint?: string;
 }
@@ -71,6 +77,12 @@ export async function POST(request: NextRequest) {
     trim: body.vehicle!.trim?.trim() || undefined,
     mileage: body.vehicle!.mileage,
     vin: body.vehicle!.vin?.trim() || undefined,
+    licensePlate: body.vehicle!.licensePlate?.trim() || undefined,
+    previousVisits: body.vehicle!.previousVisits,
+    previousRepairs: body.vehicle!.previousRepairs,
+    tireCondition: body.vehicle!.tireCondition?.trim() || undefined,
+    brakeHistory: body.vehicle!.brakeHistory?.trim() || undefined,
+    batteryAge: body.vehicle!.batteryAge?.trim() || undefined,
   };
 
   const job = await createJob({

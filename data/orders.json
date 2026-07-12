@@ -1,23 +1,99 @@
 [
   {
+    "id": "order-4db4c8a1-7064-4aa7-bcf9-77801b3d0754",
+    "jobId": "job-a1748ae3-f736-4b43-bb6e-62b462ec76f2",
     "parts": [
       {
-        "id": "part-6895067d-c064-4d54-9335-8901cc587dac",
-        "name": "Ceramic Brake Pads with Hardware",
-        "partNumber": "TN914H",
-        "brand": "TOP NOTCH",
+        "id": "part-ceaed443-5dd0-4c81-a73a-b6b08c9c46d5",
+        "name": "Front Brake Pads - Ceramic",
+        "partNumber": "BC1041",
+        "brand": "Bosch QuietCast",
         "category": "Front Brake Pads",
-        "price": 23.79,
+        "price": 34.99,
+        "rating": 4.5,
         "source": "RockAuto",
         "tier": "best-value",
-        "inStock": true
+        "inStock": true,
+        "estimatedDelivery": "2-4 business days"
       }
     ],
-    "totalCost": 23.79,
+    "totalCost": 34.99,
     "approved": true,
-    "approvedAt": "2026-07-12T08:19:18.622Z",
-    "id": "order-29f9c16d-a62d-4057-937c-ee36e28557f1",
-    "jobId": "job-308e5847-8ddd-48c6-b4fd-8f79d36e3f30",
-    "createdAt": "2026-07-12T08:19:18.623Z"
+    "approvedAt": "2026-07-03T10:05:00Z",
+    "notes": null,
+    "createdAt": "2026-07-03T10:05:00Z"
+  },
+  {
+    "id": "order-21539a02-7fd0-49ad-bcd5-0984fdaf0d9a",
+    "jobId": "job-f44a114e-230b-4e1a-8d41-4b3c80bb8a91",
+    "parts": [
+      {
+        "id": "part-7ac84fd2-2dc9-48b9-8537-8d38dd3f44cd",
+        "name": "Front Brake Pads - Ceramic",
+        "partNumber": "HB787Z.582",
+        "brand": "Hawk Performance",
+        "category": "Front Brake Pads",
+        "price": 72.99,
+        "rating": 4.9,
+        "source": "RockAuto",
+        "tier": "premium",
+        "inStock": true,
+        "estimatedDelivery": "2-3 business days"
+      },
+      {
+        "id": "part-dca2a77e-2f59-4956-b903-89dad2997a07",
+        "name": "Front Brake Rotor - Drilled & Slotted",
+        "partNumber": "AR82134XL",
+        "brand": "PowerStop",
+        "category": "Front Brake Rotors",
+        "price": 84.99,
+        "rating": 4.8,
+        "source": "RockAuto",
+        "tier": "premium",
+        "inStock": true,
+        "estimatedDelivery": "2-3 business days"
+      }
+    ],
+    "totalCost": 157.98,
+    "approved": true,
+    "approvedAt": "2026-07-08T13:42:00Z",
+    "notes": null,
+    "createdAt": "2026-07-08T13:42:00Z"
+  },
+  {
+    "parts": [
+      {
+        "id": "part-002",
+        "name": "Front Brake Pads - Ceramic",
+        "partNumber": "BC1506",
+        "brand": "Bosch QuietCast",
+        "category": "Front Brake Pads",
+        "price": 38.49,
+        "rating": 4.6,
+        "source": "RockAuto",
+        "tier": "best-value",
+        "inStock": true,
+        "estimatedDelivery": "2-4 business days"
+      },
+      {
+        "id": "part-005",
+        "name": "Front Brake Rotor",
+        "partNumber": "AR85134EVC",
+        "brand": "ACDelco Advantage",
+        "category": "Front Brake Rotors",
+        "price": 49.79,
+        "rating": 4.5,
+        "source": "RockAuto",
+        "tier": "best-value",
+        "inStock": true,
+        "estimatedDelivery": "2-4 business days"
+      }
+    ],
+    "totalCost": 88.28,
+    "approved": true,
+    "approvedAt": "2026-07-12T21:51:17.685Z",
+    "id": "order-f2eebf98-edf8-44cd-a396-66f5db18a142",
+    "jobId": "job-a998dee0-af22-47e9-8ff9-dd9fa00b8bfc",
+    "createdAt": "2026-07-12T21:51:17.686Z"
   }
 ]

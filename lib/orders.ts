@@ -7,7 +7,12 @@ import { getOrderReviews, getJobById } from "./store";
 import { EnrichedOrder } from "./ui-types";
 
 export async function getEnrichedOrders(): Promise<EnrichedOrder[]> {
-  const orders = await getOrderReviews();
+  const allOrders = await getOrderReviews();
+  // OrdersView renders every row with an unconditional "Approved" badge and
+  // captions the whole ledger as "every order here was human-approved" - so
+  // draft orders (from the "Prepare Parts Order" Next Action) must not
+  // appear here until they're actually authorized, or that badge would lie.
+  const orders = allOrders.filter((order) => order.approved);
 
   const enriched = await Promise.all(
     orders.map(async (order): Promise<EnrichedOrder> => {

@@ -22,6 +22,13 @@ export function jobToViewModel(job: RepairJob): JobViewModel {
     repairPlan: job.repairPlan ?? null,
     estimate: job.estimate ?? null,
     agentTrace: job.agentTrace ?? [],
+    vin: job.vehicle.vin ?? "",
+    licensePlate: job.vehicle.licensePlate ?? "",
+    previousVisits: job.vehicle.previousVisits ?? null,
+    previousRepairs: job.vehicle.previousRepairs ?? [],
+    tireCondition: job.vehicle.tireCondition ?? "",
+    brakeHistory: job.vehicle.brakeHistory ?? "",
+    batteryAge: job.vehicle.batteryAge ?? "",
   };
 }
 

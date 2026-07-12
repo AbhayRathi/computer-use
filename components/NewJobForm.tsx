@@ -10,9 +10,11 @@ import {
   Car,
   Activity,
   ArrowRight,
-  RotateCcw
+  RotateCcw,
+  ScanSearch,
 } from 'lucide-react';
 import { BudgetPreference, NewJobFormData } from '@/lib/ui-types';
+import { lookupVehicleByVinOrPlate } from '@/lib/vin-lookup';
 
 interface NewJobFormProps {
   demoMode: boolean;
@@ -52,15 +54,57 @@ export default function NewJobForm({ demoMode, prefill, onAddJob, onCancel }: Ne
   const [budgetPreference, setBudgetPreference] = useState<BudgetPreference>(prefill?.budgetPreference ?? 'best-value');
   const [submitting, setSubmitting] = useState(false);
 
+  const [vin, setVin] = useState(prefill?.vin ?? '');
+  const [licensePlate, setLicensePlate] = useState(prefill?.licensePlate ?? '');
+  const [lookingUp, setLookingUp] = useState(false);
+  const [lookupApplied, setLookupApplied] = useState(false);
+  const [previousVisits, setPreviousVisits] = useState<number | undefined>(prefill?.previousVisits);
+  const [previousRepairs, setPreviousRepairs] = useState<string[] | undefined>(prefill?.previousRepairs);
+  const [tireCondition, setTireCondition] = useState(prefill?.tireCondition ?? '');
+  const [brakeHistory, setBrakeHistory] = useState(prefill?.brakeHistory ?? '');
+  const [batteryAge, setBatteryAge] = useState(prefill?.batteryAge ?? '');
+
+  const handleLookupVehicle = () => {
+    if (!vin && !licensePlate) {
+      alert('Enter a VIN or license plate to look up.');
+      return;
+    }
+    setLookingUp(true);
+    const result = lookupVehicleByVinOrPlate(vin, licensePlate);
+    setVehicleYear(String(result.year));
+    setVehicleMake(result.make);
+    setVehicleModel(result.model);
+    setVehicleTrim(result.trim);
+    setMileage(String(result.mileage));
+    setPreviousVisits(result.previousVisits);
+    setPreviousRepairs(result.previousRepairs);
+    setTireCondition(result.tireCondition);
+    setBrakeHistory(result.brakeHistory);
+    setBatteryAge(result.batteryAge);
+    setLookupApplied(true);
+    setLookingUp(false);
+  };
+
   const handlePrefillDemo = () => {
     setCustomerName('Marcus Vance');
     setCustomerPhone('(408) 555-0198');
     setCustomerEmail('marcus.vance@gmail.com');
-    setVehicleYear('2017');
-    setVehicleMake('Honda');
-    setVehicleModel('Accord');
-    setVehicleTrim('LX');
-    setMileage('82450');
+    setVin('WBA5R7C50LFH12345');
+    setLicensePlate('7BMW330');
+    setVehicleYear('2020');
+    setVehicleMake('BMW');
+    setVehicleModel('330i');
+    setVehicleTrim('M Sport');
+    setMileage('42100');
+    setPreviousVisits(2);
+    setPreviousRepairs([
+      'Oil service (Feb 2025)',
+      'Brake fluid flush (Aug 2024)',
+    ]);
+    setTireCondition('Run-flat tires at 6/32 in, even wear');
+    setBrakeHistory('Front pads last replaced ~35,000 miles ago');
+    setBatteryAge('2 years');
+    setLookupApplied(true);
     setComplaint('High-pitched squealing from the front of the vehicle when applying brakes. High heat noticed on rims after driving.');
     setBudgetPreference('best-value');
   };
@@ -69,11 +113,19 @@ export default function NewJobForm({ demoMode, prefill, onAddJob, onCancel }: Ne
     setCustomerName('');
     setCustomerPhone('');
     setCustomerEmail('');
+    setVin('');
+    setLicensePlate('');
     setVehicleYear('');
     setVehicleMake('');
     setVehicleModel('');
     setVehicleTrim('');
     setMileage('');
+    setPreviousVisits(undefined);
+    setPreviousRepairs(undefined);
+    setTireCondition('');
+    setBrakeHistory('');
+    setBatteryAge('');
+    setLookupApplied(false);
     setComplaint('');
     setBudgetPreference('best-value');
   };
@@ -98,6 +150,13 @@ export default function NewJobForm({ demoMode, prefill, onAddJob, onCancel }: Ne
         mileage: parseInt(mileage) || 0,
         complaint,
         budgetPreference,
+        vin: vin || undefined,
+        licensePlate: licensePlate || undefined,
+        previousVisits,
+        previousRepairs,
+        tireCondition: tireCondition || undefined,
+        brakeHistory: brakeHistory || undefined,
+        batteryAge: batteryAge || undefined,
       });
     } finally {
       setSubmitting(false);
@@ -126,7 +185,7 @@ export default function NewJobForm({ demoMode, prefill, onAddJob, onCancel }: Ne
             className="inline-flex items-center gap-2 px-4 py-2 bg-brand-surface hover:bg-brand-bg text-brand-text font-bold text-xs rounded border border-brand-border shadow-sm cursor-pointer self-start transition-all"
           >
             <Sparkles className="w-3.5 h-3.5 text-brand-accent animate-pulse" />
-            <span>Load Demo Workorder (Marcus Vance / Honda Accord)</span>
+            <span>Load Demo Workorder (Marcus Vance / BMW 330i)</span>
           </button>
         )}
       </div>
@@ -202,6 +261,54 @@ export default function NewJobForm({ demoMode, prefill, onAddJob, onCancel }: Ne
             <Car className="w-4 h-4 text-brand-primary" />
             <span>2. Vehicle Specifications</span>
           </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-4 items-end pb-1 border-b border-brand-border/40">
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-brand-muted uppercase tracking-wider font-mono block">
+                VIN
+              </label>
+              <input
+                id="input-vin"
+                type="text"
+                value={vin}
+                onChange={(e) => setVin(e.target.value)}
+                placeholder="1HGCR2F30HA123456"
+                className="w-full px-3 py-2 border border-brand-border rounded text-sm text-brand-text placeholder-brand-muted/70 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors bg-brand-bg"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-brand-muted uppercase tracking-wider font-mono block">
+                License Plate
+              </label>
+              <input
+                id="input-license-plate"
+                type="text"
+                value={licensePlate}
+                onChange={(e) => setLicensePlate(e.target.value)}
+                placeholder="8ABC123"
+                className="w-full px-3 py-2 border border-brand-border rounded text-sm text-brand-text placeholder-brand-muted/70 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors bg-brand-bg"
+              />
+            </div>
+
+            <button
+              id="lookup-vehicle-btn"
+              type="button"
+              onClick={handleLookupVehicle}
+              disabled={lookingUp}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-text hover:bg-brand-text/90 disabled:opacity-60 text-brand-surface font-bold text-xs rounded shadow-sm cursor-pointer transition-all whitespace-nowrap"
+            >
+              <ScanSearch className="w-3.5 h-3.5" />
+              <span>{lookingUp ? 'Looking up...' : 'Lookup Vehicle'}</span>
+            </button>
+          </div>
+
+          {lookupApplied && (
+            <p className="text-xs text-brand-primary font-bold flex items-center gap-1.5 -mt-1">
+              <Sparkles className="w-3 h-3" />
+              Vehicle specs and service history populated from lookup. Edit any field below if needed.
+            </p>
+          )}
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div className="space-y-1.5 col-span-1">
