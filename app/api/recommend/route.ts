@@ -63,7 +63,13 @@ export async function POST(request: NextRequest) {
   if (process.env.NEMOTRON_ENABLED === "true") {
     const response = await callNemotron(
       buildRecommendMessages(job, job.repairPlan.parts),
-      { temperature: 0.4, maxTokens: 600 }
+      {
+        temperature: 0.4,
+        maxTokens: 600,
+        // Observed gateway latency has run 30-35s this session; the 30s
+        // default was cutting it too close and causing avoidable fallbacks.
+        timeoutMs: 45000,
+      }
     );
     aiResult = response ? parseRecommendResponse(response.content) : null;
   }

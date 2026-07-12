@@ -2,7 +2,28 @@
 
 import { AgentTraceStep, PartOption } from "./types";
 import { mockAgentTrace, mockPartOptions } from "./mock-data";
+import {
+  parseHoloOutput,
+  buildHoloExtractionMessages,
+  parseHoloExtractionResponse,
+  HoloSearchAIResult,
+} from "./prompts";
+import { callNemotron } from "./nemotron";
 import { execFileSync } from "child_process";
+import crypto from "crypto";
+
+async function extractHoloResultViaNemotron(rawOutput: string): Promise<HoloSearchAIResult | null> {
+  const response = await callNemotron(buildHoloExtractionMessages(rawOutput), {
+    temperature: 0.2,
+    maxTokens: 2048,
+    // Larger input (up to 12k chars of transcript) reasons more slowly than
+    // the short plan/recommend prompts, which is why this needs more than
+    // callNemotron's 30s default.
+    timeoutMs: 60000,
+  });
+  if (!response) return null;
+  return parseHoloExtractionResponse(response.content);
+}
 
 export interface HoloResult {
   trace: AgentTraceStep[];
@@ -32,29 +53,56 @@ export async function runHolo(prompt: string): Promise<HoloResult> {
   console.log("[Holo] Running with prompt:", prompt.substring(0, 100) + "...");
 
   try {
-    const result = execFileSync("holo", ["run", prompt], {
+    // --expand avoids Holo's default history-collapsing/truncation, which
+    // otherwise drops details (like exact prices) our extraction pass needs.
+    const result = execFileSync("holo", ["run", prompt, "--expand"], {
       timeout: holoTimeout,
       encoding: "utf-8",
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer
     });
 
-    // Parse Holo output - expects JSON output with trace and parts
-    try {
-      const parsed = JSON.parse(result);
-      return {
-        trace: parsed.trace || mockAgentTrace,
-        parts: parsed.parts || mockPartOptions,
-        raw: result,
-      };
-    } catch {
-      // If output isn't JSON, return raw with cached parts
-      console.warn("[Holo] Output was not valid JSON, using cached parts");
+    // Holo's stdout is a human-readable step transcript, not JSON - first try
+    // the sentinel-delimited block (see HOLO_RESULT_START_MARKER in
+    // lib/prompts.ts), and if the agent didn't comply (it's tuned to answer
+    // humans in prose), fall back to a Nemotron extraction pass over the raw
+    // transcript before giving up to cached data.
+    let parsed = parseHoloOutput(result);
+    if (!parsed) {
+      console.warn("[Holo] No HOLO_RESULT_JSON block found, asking Nemotron to extract from the transcript");
+      parsed = await extractHoloResultViaNemotron(result);
+    }
+    if (!parsed) {
+      console.warn("[Holo] Nemotron extraction also failed, using cached parts");
       return {
         trace: mockAgentTrace,
         parts: mockPartOptions,
         raw: result,
       };
     }
+
+    const trace: AgentTraceStep[] = parsed.trace.map((step) => ({
+      id: `trace-${crypto.randomUUID()}`,
+      timestamp: new Date().toISOString(),
+      action: step.action,
+      description: step.description,
+      result: step.result ?? undefined,
+    }));
+
+    const parts: PartOption[] = parsed.parts.map((part) => ({
+      id: `part-${crypto.randomUUID()}`,
+      name: part.name,
+      partNumber: part.partNumber,
+      brand: part.brand,
+      category: part.category,
+      price: part.price,
+      rating: part.rating ?? undefined,
+      source: part.source,
+      tier: part.tier,
+      inStock: part.inStock,
+      estimatedDelivery: part.estimatedDelivery ?? undefined,
+    }));
+
+    return { trace, parts, raw: result };
   } catch (error: unknown) {
     if (error instanceof Error) {
       if (error.message.includes("TIMEOUT") || error.message.includes("timed out")) {

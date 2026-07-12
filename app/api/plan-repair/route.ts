@@ -28,6 +28,9 @@ export async function POST(request: NextRequest) {
     const response = await callNemotron(buildPlanRepairMessages(job), {
       temperature: 0.3,
       maxTokens: 600,
+      // Observed gateway latency has run 30-35s this session; the 30s
+      // default was cutting it too close and causing avoidable fallbacks.
+      timeoutMs: 45000,
     });
     const parsed = response ? parsePlanRepairResponse(response.content) : null;
     if (parsed) {

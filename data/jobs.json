@@ -18,10 +18,10 @@
       "mileage": 128400
     },
     "complaint": "High-pitched squealing from front wheels when braking",
-    "status": "planning",
+    "status": "quoting",
     "id": "job-a29903c3-7f14-4593-b826-9f46a5845b87",
     "createdAt": "2026-07-12T06:24:44.878Z",
-    "updatedAt": "2026-07-12T06:24:54.607Z",
+    "updatedAt": "2026-07-12T06:40:13.075Z",
     "repairPlan": {
       "diagnosis": "Worn front brake pads with wear indicator contacting rotor, possibly glazed rotors Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
       "recommendedActions": [
@@ -30,7 +30,86 @@
         "Source and install: Brake hardware kit (clips, slides)",
         "Source and install: Brake lubricant"
       ],
-      "parts": [],
+      "parts": [
+        {
+          "id": "part-001",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "CRK1506",
+          "brand": "Centric",
+          "category": "Front Brake Pads",
+          "price": 22.79,
+          "rating": 4.2,
+          "source": "RockAuto",
+          "tier": "economy",
+          "inStock": true,
+          "estimatedDelivery": "3-5 business days"
+        },
+        {
+          "id": "part-002",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "BC1506",
+          "brand": "Bosch QuietCast",
+          "category": "Front Brake Pads",
+          "price": 38.49,
+          "rating": 4.6,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
+        },
+        {
+          "id": "part-003",
+          "name": "Front Brake Pads - Ceramic",
+          "partNumber": "HB787Z.582",
+          "brand": "Hawk Performance",
+          "category": "Front Brake Pads",
+          "price": 72.99,
+          "rating": 4.9,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        },
+        {
+          "id": "part-004",
+          "name": "Front Brake Rotor",
+          "partNumber": "121.40057",
+          "brand": "Centric",
+          "category": "Front Brake Rotors",
+          "price": 29.99,
+          "rating": 4,
+          "source": "RockAuto",
+          "tier": "economy",
+          "inStock": true,
+          "estimatedDelivery": "3-5 business days"
+        },
+        {
+          "id": "part-005",
+          "name": "Front Brake Rotor",
+          "partNumber": "AR85134EVC",
+          "brand": "ACDelco Advantage",
+          "category": "Front Brake Rotors",
+          "price": 49.79,
+          "rating": 4.5,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true,
+          "estimatedDelivery": "2-4 business days"
+        },
+        {
+          "id": "part-006",
+          "name": "Front Brake Rotor - Drilled & Slotted",
+          "partNumber": "AR82134XL",
+          "brand": "PowerStop",
+          "category": "Front Brake Rotors",
+          "price": 84.99,
+          "rating": 4.8,
+          "source": "RockAuto",
+          "tier": "premium",
+          "inStock": true,
+          "estimatedDelivery": "2-3 business days"
+        }
+      ],
       "laborHours": 1.5,
       "urgency": "medium",
       "repairCategory": "Brake Service",
@@ -45,6 +124,277 @@
       "advisorNotes": "Inspect front brake pads thickness and rotor condition. Replace pads and hardware; resurface or replace rotors if below spec or noisy. Test drive to confirm noise eliminated.",
       "safetyNotes": "Brakes are critical safety components. Ensure proper torque and break-in procedure after service.",
       "confidence": 0.85
+    },
+    "agentTrace": [
+      {
+        "id": "trace-001",
+        "timestamp": "2026-07-10T09:05:00Z",
+        "action": "navigate",
+        "description": "Opening RockAuto.com catalog",
+        "result": "Successfully loaded RockAuto homepage",
+        "duration": 2100
+      },
+      {
+        "id": "trace-002",
+        "timestamp": "2026-07-10T09:05:03Z",
+        "action": "search",
+        "description": "Selecting vehicle: 2017 Honda Accord LX 2.4L",
+        "result": "Vehicle selected, catalog loaded",
+        "duration": 3400
+      },
+      {
+        "id": "trace-003",
+        "timestamp": "2026-07-10T09:05:07Z",
+        "action": "navigate",
+        "description": "Navigating to Brakes & Brake Parts > Brake Pad",
+        "result": "Found 14 brake pad options for 2017 Honda Accord",
+        "duration": 2800
+      },
+      {
+        "id": "trace-004",
+        "timestamp": "2026-07-10T09:05:10Z",
+        "action": "extract",
+        "description": "Extracting brake pad options with pricing and ratings",
+        "result": "Captured 3 tier options: Economy ($22.79), Best-Value ($38.49), Premium ($72.99)",
+        "duration": 4200
+      },
+      {
+        "id": "trace-005",
+        "timestamp": "2026-07-10T09:05:15Z",
+        "action": "navigate",
+        "description": "Navigating to Brakes & Brake Parts > Brake Rotor",
+        "result": "Found 11 brake rotor options for 2017 Honda Accord",
+        "duration": 2600
+      },
+      {
+        "id": "trace-006",
+        "timestamp": "2026-07-10T09:05:18Z",
+        "action": "extract",
+        "description": "Extracting rotor options with pricing and ratings",
+        "result": "Captured 3 tier options: Economy ($29.99), Best-Value ($49.79), Premium ($84.99)",
+        "duration": 3800
+      },
+      {
+        "id": "trace-007",
+        "timestamp": "2026-07-10T09:05:22Z",
+        "action": "analyze",
+        "description": "Analyzing options against customer budget preference (best-value)",
+        "result": "Recommended: Bosch QuietCast pads + ACDelco Advantage rotors. Total parts: $176.56",
+        "duration": 1200
+      }
+    ]
+  },
+  {
+    "customerId": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
+    "vehicleId": "veh-2e3cd8f6-0851-4f24-9e6e-9a0ddccfd372",
+    "customer": {
+      "name": "Marcus Vance",
+      "email": "marcus.vance@email.com",
+      "phone": "(555) 867-5309",
+      "preferredBudget": "best-value",
+      "id": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
+      "createdAt": "2026-07-12T06:55:03.961Z"
+    },
+    "vehicle": {
+      "id": "veh-2e3cd8f6-0851-4f24-9e6e-9a0ddccfd372",
+      "customerId": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
+      "year": 2017,
+      "make": "Honda",
+      "model": "Accord",
+      "trim": "LX",
+      "mileage": 128400
+    },
+    "complaint": "High-pitched squealing from front wheels when braking",
+    "status": "approved",
+    "id": "job-308e5847-8ddd-48c6-b4fd-8f79d36e3f30",
+    "createdAt": "2026-07-12T06:55:03.961Z",
+    "updatedAt": "2026-07-12T08:19:18.624Z",
+    "repairPlan": {
+      "diagnosis": "Worn front brake pads causing wear indicator contact with rotor (squeal) High-pitched squeal during braking is commonly caused by the brake pad wear indicator contacting the rotor, indicating pads are near end of life. Recommend inspecting front brake pads and rotors; replace pads and hardware, and resurface or replace rotors if they are below minimum thickness or show excessive wear/grooving. Ensure proper lubrication of hardware and shims to prevent noise recurrence.",
+      "recommendedActions": [
+        "Source and install: Front brake pads (OEM or aftermarket)",
+        "Source and install: Front brake hardware kit (clips, shims)"
+      ],
+      "parts": [
+        {
+          "id": "part-6895067d-c064-4d54-9335-8901cc587dac",
+          "name": "Ceramic Brake Pads with Hardware",
+          "partNumber": "TN914H",
+          "brand": "TOP NOTCH",
+          "category": "Front Brake Pads",
+          "price": 23.79,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true
+        },
+        {
+          "id": "part-af6c98bb-31a2-4e98-88e0-86ab75843093",
+          "name": "Quickstop Semi-Metallic Brake Pads with Hardware",
+          "partNumber": "ZX914",
+          "brand": "WAGNER",
+          "category": "Front Brake Pads",
+          "price": 23.79,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true
+        }
+      ],
+      "laborHours": 1.5,
+      "urgency": "medium",
+      "repairCategory": "Brakes",
+      "likelyIssue": "Worn front brake pads causing wear indicator contact with rotor (squeal)",
+      "partsNeeded": [
+        "Front brake pads (OEM or aftermarket)",
+        "Front brake hardware kit (clips, shims)"
+      ],
+      "supplierSearchPrompt": "2017 Honda Accord LX front brake pads and hardware kit best value",
+      "advisorNotes": "High-pitched squeal during braking is commonly caused by the brake pad wear indicator contacting the rotor, indicating pads are near end of life. Recommend inspecting front brake pads and rotors; replace pads and hardware, and resurface or replace rotors if they are below minimum thickness or show excessive wear/grooving. Ensure proper lubrication of hardware and shims to prevent noise recurrence.",
+      "safetyNotes": "Brake system is safety-critical; reduced braking performance or unusual noises should be inspected promptly. Do not drive if grinding or reduced braking feel is noticed.",
+      "confidence": 0.85
+    },
+    "agentTrace": [
+      {
+        "id": "trace-001",
+        "timestamp": "2026-07-10T09:05:00Z",
+        "action": "navigate",
+        "description": "Opening RockAuto.com catalog",
+        "result": "Successfully loaded RockAuto homepage",
+        "duration": 2100
+      },
+      {
+        "id": "trace-002",
+        "timestamp": "2026-07-10T09:05:03Z",
+        "action": "search",
+        "description": "Selecting vehicle: 2017 Honda Accord LX 2.4L",
+        "result": "Vehicle selected, catalog loaded",
+        "duration": 3400
+      },
+      {
+        "id": "trace-003",
+        "timestamp": "2026-07-10T09:05:07Z",
+        "action": "navigate",
+        "description": "Navigating to Brakes & Brake Parts > Brake Pad",
+        "result": "Found 14 brake pad options for 2017 Honda Accord",
+        "duration": 2800
+      },
+      {
+        "id": "trace-004",
+        "timestamp": "2026-07-10T09:05:10Z",
+        "action": "extract",
+        "description": "Extracting brake pad options with pricing and ratings",
+        "result": "Captured 3 tier options: Economy ($22.79), Best-Value ($38.49), Premium ($72.99)",
+        "duration": 4200
+      },
+      {
+        "id": "trace-005",
+        "timestamp": "2026-07-10T09:05:15Z",
+        "action": "navigate",
+        "description": "Navigating to Brakes & Brake Parts > Brake Rotor",
+        "result": "Found 11 brake rotor options for 2017 Honda Accord",
+        "duration": 2600
+      },
+      {
+        "id": "trace-006",
+        "timestamp": "2026-07-10T09:05:18Z",
+        "action": "extract",
+        "description": "Extracting rotor options with pricing and ratings",
+        "result": "Captured 3 tier options: Economy ($29.99), Best-Value ($49.79), Premium ($84.99)",
+        "duration": 3800
+      },
+      {
+        "id": "trace-007",
+        "timestamp": "2026-07-10T09:05:22Z",
+        "action": "analyze",
+        "description": "Analyzing options against customer budget preference (best-value)",
+        "result": "Recommended: Bosch QuietCast pads + ACDelco Advantage rotors. Total parts: $176.56",
+        "duration": 1200
+      },
+      {
+        "id": "trace-57f6536f-2c7c-480e-8d8b-bb2d035dbf7b",
+        "timestamp": "2026-07-12T08:05:45.123Z",
+        "action": "search",
+        "description": "Search RockAuto.com for front brake pads and hardware kit for 2017 Honda Accord LX",
+        "result": "Found multiple compatible parts"
+      },
+      {
+        "id": "trace-71e1f69a-5a6d-4a4b-9c51-435be0bcce1b",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "filter",
+        "description": "Filter results to Best-Value (Daily Driver) quality tier",
+        "result": "Narrowed to Best-Value tier options"
+      },
+      {
+        "id": "trace-5e1aaec5-7d75-411c-8fa5-3bea2f335aac",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "extract",
+        "description": "Extract details for TOP NOTCH TN914H ceramic brake pads with hardware",
+        "result": "Part number TN914H, price $23.79, specifications collected: inner pad height 56.5mm, thickness 16.9mm, width 141.6mm, mounting hardware included, pad shims included, wear sensor (steel), ECE R90 certified"
+      },
+      {
+        "id": "trace-370eeaf6-5b60-4374-9cc8-10f76b68dc7f",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "extract",
+        "description": "Extract details for WAGNER ZX914 quickstop semi-metallic brake pads with hardware",
+        "result": "Part number ZX914, price $23.79, specifications collected: abutment clips included, chamfered edges, friction material semi-metallic, inner/outer pad thickness 0.645 in, pad shims included, wear sensor (mechanical), slotted, zero copper formulation"
+      },
+      {
+        "id": "trace-7d9e7280-1593-4502-8e35-f93dcc5d6f24",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "verify",
+        "description": "Verify compatibility with 2017 Honda Accord 2.4L4 LX front brakes",
+        "result": "Both parts confirmed compatible with vehicle application"
+      },
+      {
+        "id": "trace-31dec522-d2eb-4d4b-954f-6e64786f1235",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "check",
+        "description": "Check for estimated delivery information",
+        "result": "No estimated delivery times displayed in transcript"
+      },
+      {
+        "id": "trace-968a8167-8853-4901-9caa-e4f630cd714b",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "compile",
+        "description": "Compile final list of validated options",
+        "result": "2 parts collected in Best-Value tier"
+      },
+      {
+        "id": "trace-62bc5225-1a76-4e7b-befd-a168085ebfb7",
+        "timestamp": "2026-07-12T08:05:45.124Z",
+        "action": "conclude",
+        "description": "Conclude search without making a purchase",
+        "result": "Parts lookup completed, no transaction performed"
+      }
+    ],
+    "estimate": {
+      "parts": [
+        {
+          "id": "part-6895067d-c064-4d54-9335-8901cc587dac",
+          "name": "Ceramic Brake Pads with Hardware",
+          "partNumber": "TN914H",
+          "brand": "TOP NOTCH",
+          "category": "Front Brake Pads",
+          "price": 23.79,
+          "source": "RockAuto",
+          "tier": "best-value",
+          "inStock": true
+        }
+      ],
+      "partsTotal": 23.79,
+      "laborRate": 95,
+      "laborHours": 1.5,
+      "laborTotal": 142.5,
+      "shopFees": 15,
+      "tax": 15.41,
+      "grandTotal": 196.7,
+      "recommendations": [
+        {
+          "partId": "part-6895067d-c064-4d54-9335-8901cc587dac",
+          "reason": "TOP NOTCH Ceramic Brake Pads with Hardware matches the best-value tier at $23.79.",
+          "confidence": 0.75,
+          "tier": "best-value"
+        }
+      ]
     }
   }
 ]

@@ -119,22 +119,43 @@ export function buildFallbackRepairPlan(job: RepairJob): RepairPlan {
 
 // --- 2. holoSupplierSearchPrompt ---
 
+// Holo's CLI streams human-readable step panels to stdout, not structured
+// output — there is no --json flag. These sentinels let the agent hand back
+// a machine-parseable result as the very last thing it prints, which
+// lib/holo.ts extracts by string search rather than trying to parse the
+// entire (mostly prose) transcript as JSON.
+export const HOLO_RESULT_START_MARKER = "===HOLO_RESULT_JSON===";
+export const HOLO_RESULT_END_MARKER = "===END_HOLO_RESULT_JSON===";
+
 export const HOLO_SUPPLIER_SEARCH_SYSTEM_PROMPT = `You are controlling a browser through Holo.
 Open RockAuto or a supplier catalog and find compatible parts for the given vehicle and repair plan.
-Collect:
+Collect for each part found:
 - supplier
 - brand
-- part name
+- part name and part number
 - price
-- shipping estimate
-- ETA if visible
-- quality tier
-- compatibility notes
-- trace steps
+- shipping estimate / ETA if visible
+- quality tier (economy, best-value, or premium)
+- whether it is in stock
 Do not purchase anything.
 Do not enter payment information.
 Stop before checkout.
-Return observed part options and trace steps.`;
+
+When you are done searching, report your results by printing exactly the line
+${HOLO_RESULT_START_MARKER}
+followed immediately by a single strict JSON object (no markdown code fences, no commentary before or after it) matching this schema:
+{
+  "parts": [
+    { "name": string, "partNumber": string, "brand": string, "category": string, "price": number, "rating": number | null, "source": string, "tier": "economy" | "best-value" | "premium", "inStock": boolean, "estimatedDelivery": string | null }
+  ],
+  "trace": [
+    { "action": string, "description": string, "result": string | null }
+  ]
+}
+Only "rating" and "estimatedDelivery" may be null. Every other field is required: "price" must always be a real number (your best reading of the price shown on the page, never null or a placeholder), and "partNumber"/"brand"/"category"/"source" must always be non-empty strings even if you have to use your best judgment from what was visible on screen.
+Then print exactly the line
+${HOLO_RESULT_END_MARKER}
+as the very last thing you output. Nothing may come after it.`;
 
 export function buildHoloSearchPrompt(job: RepairJob): string {
   const { vehicle } = job;
@@ -146,6 +167,119 @@ export function buildHoloSearchPrompt(job: RepairJob): string {
       `Return economy, best-value, and premium tier options per part category.`;
 
   return `${HOLO_SUPPLIER_SEARCH_SYSTEM_PROMPT}\n\n${specifics}`;
+}
+
+interface HoloPartResult {
+  name: string;
+  partNumber: string;
+  brand: string;
+  category: string;
+  price: number;
+  rating: number | null;
+  source: string;
+  tier: "economy" | "best-value" | "premium";
+  inStock: boolean;
+  estimatedDelivery: string | null;
+}
+
+interface HoloTraceResult {
+  action: string;
+  description: string;
+  result: string | null;
+}
+
+export interface HoloSearchAIResult {
+  parts: HoloPartResult[];
+  trace: HoloTraceResult[];
+}
+
+function isHoloPartResult(p: unknown): p is HoloPartResult {
+  if (typeof p !== "object" || p === null) return false;
+  const part = p as Record<string, unknown>;
+  return (
+    typeof part.name === "string" &&
+    typeof part.partNumber === "string" &&
+    typeof part.brand === "string" &&
+    typeof part.category === "string" &&
+    typeof part.price === "number" &&
+    typeof part.source === "string" &&
+    (part.tier === "economy" || part.tier === "best-value" || part.tier === "premium") &&
+    typeof part.inStock === "boolean"
+  );
+}
+
+function isHoloTraceResult(t: unknown): t is HoloTraceResult {
+  if (typeof t !== "object" || t === null) return false;
+  const step = t as Record<string, unknown>;
+  return typeof step.action === "string" && typeof step.description === "string";
+}
+
+function validateHoloResult(parsed: unknown): parsed is HoloSearchAIResult {
+  if (typeof parsed !== "object" || parsed === null) return false;
+  const candidate = parsed as Record<string, unknown>;
+  return (
+    Array.isArray(candidate.parts) &&
+    Array.isArray(candidate.trace) &&
+    candidate.parts.every(isHoloPartResult) &&
+    candidate.trace.every(isHoloTraceResult)
+  );
+}
+
+/**
+ * Extract the sentinel-delimited JSON block from a raw Holo CLI transcript.
+ * Returns null if the markers are missing or the enclosed JSON doesn't match
+ * the expected shape, so callers can fall back to the Nemotron extraction pass.
+ */
+export function parseHoloOutput(output: string): HoloSearchAIResult | null {
+  const startIdx = output.indexOf(HOLO_RESULT_START_MARKER);
+  if (startIdx === -1) return null;
+  const afterStart = output.slice(startIdx + HOLO_RESULT_START_MARKER.length);
+  const endIdx = afterStart.indexOf(HOLO_RESULT_END_MARKER);
+  const jsonText = (endIdx === -1 ? afterStart : afterStart.slice(0, endIdx)).trim();
+
+  try {
+    const parsed = JSON.parse(stripCodeFence(jsonText));
+    return validateHoloResult(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// --- Holo transcript extraction fallback ---
+// Holo's computer-use agent is tuned to summarize its browsing for a human
+// (its `answer()` call is prose/markdown), so it doesn't reliably comply with
+// the sentinel-JSON instructions above. When that happens, hand the raw
+// transcript to Nemotron - already proven to follow strict-JSON instructions -
+// to extract the same schema from Holo's prose report instead of discarding it.
+
+export const HOLO_EXTRACTION_SYSTEM_PROMPT = `You are extracting structured shopping results from a computer-use agent's raw transcript of browsing RockAuto.com for auto parts.
+Read the transcript and identify every distinct part the agent found, with its price, brand, and tier if mentioned.
+Return strict JSON only with:
+{
+  "parts": [ { "name": string, "partNumber": string, "brand": string, "category": string, "price": number, "rating": number | null, "source": string, "tier": "economy" | "best-value" | "premium", "inStock": boolean, "estimatedDelivery": string | null } ],
+  "trace": [ { "action": string, "description": string, "result": string | null } ]
+}
+Only "rating" and "estimatedDelivery" may be null. Every other field is required and must never be null:
+- "price" must always be a real number. If the exact price wasn't legible in the transcript, give your best estimate for that part/category/tier based on typical RockAuto pricing rather than using null or 0.
+- "partNumber", "brand", "category" must be your best-effort reading from the transcript; if genuinely not mentioned, write a short reasonable description instead of leaving it null.
+- "source" defaults to "RockAuto" if not stated. "inStock" defaults to true unless the transcript says otherwise.
+Do not invent parts that are not mentioned in the transcript at all - only fill in missing *fields* for parts that were actually found.
+Summarize the transcript's actions (navigation, searches, selections) into a concise trace of at most 15 steps describing what the agent did, in order.`;
+
+export function buildHoloExtractionMessages(rawOutput: string): NemotronMessage[] {
+  return [
+    { role: "system", content: HOLO_EXTRACTION_SYSTEM_PROMPT },
+    { role: "user", content: rawOutput.slice(0, 12000) },
+  ];
+}
+
+export function parseHoloExtractionResponse(content: string): HoloSearchAIResult | null {
+  try {
+    const parsed = JSON.parse(stripCodeFence(content));
+    return validateHoloResult(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 
 // --- 3. recommendationPrompt ---

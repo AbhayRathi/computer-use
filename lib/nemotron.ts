@@ -10,6 +10,7 @@ export interface NemotronOptions {
   maxTokens?: number;
   topP?: number;
   stop?: string[];
+  timeoutMs?: number;
 }
 
 export interface NemotronResponse {
@@ -64,7 +65,7 @@ export async function callNemotron(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30000), // 30s timeout
+      signal: AbortSignal.timeout(options.timeoutMs ?? 30000),
     });
 
     if (!response.ok) {
@@ -90,7 +91,7 @@ export async function callNemotron(
   } catch (error: unknown) {
     if (error instanceof Error) {
       if (error.name === "TimeoutError" || error.name === "AbortError") {
-        console.error("[Nemotron] Request timed out after 30s");
+        console.error(`[Nemotron] Request timed out after ${options.timeoutMs ?? 30000}ms`);
       } else {
         console.error("[Nemotron] Request failed:", error.message);
       }

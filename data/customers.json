@@ -4,5 +4,13 @@
     "preferredBudget": "best-value",
     "id": "cust-ab1b5723-78db-4326-ab9a-f513c0328922",
     "createdAt": "2026-07-12T06:24:44.878Z"
+  },
+  {
+    "name": "Marcus Vance",
+    "email": "marcus.vance@email.com",
+    "phone": "(555) 867-5309",
+    "preferredBudget": "best-value",
+    "id": "cust-1a3f8e90-895a-403a-8d6e-551dfe16a0e0",
+    "createdAt": "2026-07-12T06:55:03.961Z"
   }
 ]
